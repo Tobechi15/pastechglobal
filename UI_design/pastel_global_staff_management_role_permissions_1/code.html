@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              950: "#070e18",
+              900: "#0b1c30",
+              800: "#0f2744",
+              700: "#193961",
+              600: "#244d82",
+              500: "#3466a8",
+              100: "#e0ecfb",
+              50: "#f0f5fc"
+            },
+            surface: "#f8fafc",
+            "border-subtle": "#e2e8f0"
+          },
+          fontFamily: {
+            headline: ["Chivo", "sans-serif"],
+            sans: ["Inter", "sans-serif"],
+            mono: ["Space Grotesk", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50/70 font-sans text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+<!-- Sidebar Navigation matching Screen 2 -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-[#0b1c30] text-slate-300 z-50 flex-col justify-between hidden lg:flex border-r border-slate-800/80">
+<div class="flex flex-col">
+<div class="h-16 px-5 flex items-center justify-between border-b border-slate-800/70">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white font-headline font-bold text-base shadow-sm">P</div>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-sm tracking-tight text-white leading-none">PASTEL GLOBAL</span>
+<span class="text-[10px] uppercase font-medium tracking-wider text-slate-400 mt-0.5">Industrial Marine</span>
+</div>
+</div>
+<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-medium">PROD</span>
+</div>
+<!-- Main Nav items -->
+<div class="px-3 py-4">
+<span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 block mb-2">Core Modules</span>
+<nav class="flex flex-col space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">grid_view</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">inventory_2</span>
+<span>Products Catalogue</span>
+</div>
+<span class="font-mono text-[11px] text-slate-300 bg-slate-800/80 px-1.5 py-0.5 rounded">2.4k</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">domain</span>
+<span>Categories &amp; Divisions</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">request_quote</span>
+<span>Customer RFQs</span>
+</div>
+<span class="font-mono text-[10px] text-amber-300 bg-amber-500/20 px-1.5 py-0.5 rounded-full font-semibold border border-amber-500/30">3 New</span>
+</a>
+</nav>
+</div>
+<!-- Admin section (Active State on Staff & Permissions) -->
+<div class="px-3 pt-2">
+<span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 block mb-2">Administration</span>
+<nav class="flex flex-col space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium bg-white/10 text-white shadow-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-[19px] text-amber-400">badge</span>
+<span>Staff &amp; Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">history_edu</span>
+<span>Audit &amp; Activity Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Bottom Hub Gateway status -->
+<div class="p-3 border-t border-slate-800/80">
+<div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800/80">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-slate-400 font-medium">Gateway Active</span>
+<span class="flex items-center gap-1.5 text-emerald-400 font-mono text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>99.98%
+          </span>
+</div>
+<div class="flex items-center justify-between text-xs text-slate-200">
+<span class="flex items-center gap-1.5 font-medium truncate">
+<span class="material-symbols-outlined text-[15px] text-slate-400">warehouse</span>Rotterdam Hub
+          </span>
+<span class="text-[10px] font-mono text-slate-400 bg-slate-800 px-1 py-0.5 rounded">RTM</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Layout -->
+<div class="pl-0 lg:pl-64 flex flex-col min-h-screen">
+<!-- Top Header matching Screen 2 -->
+<header class="sticky top-0 right-0 h-16 bg-white/95 backdrop-blur border-b border-slate-200/80 z-40 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+<div class="flex items-center gap-3">
+<button aria-label="Toggle sidebar" class="lg:hidden p-1.5 rounded-md hover:bg-slate-100 text-slate-600 transition-colors" onclick="document.querySelector('aside').classList.toggle('hidden')" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<div class="relative w-64 md:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-slate-400">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-100/80 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/5 transition-all" placeholder="Search staff, roles, credentials..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-slate-500">add</span>Add Product
+          </button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0f2744] hover:bg-[#193961] text-white text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">post_add</span>New RFQ
+          </button>
+</div>
+<div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+<button class="relative p-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition-colors" type="button">
+<span class="material-symbols-outlined text-[21px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-1">
+<div class="w-8 h-8 rounded-full bg-[#0f2744] text-white flex items-center justify-center font-semibold text-xs ring-2 ring-white">MV</div>
+<div class="hidden md:flex flex-col text-left">
+<span class="text-xs font-semibold text-slate-900 leading-tight">Marcus Vance</span>
+<span class="text-[11px] text-slate-500">Operations Director</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 space-y-6 max-w-7xl w-full mx-auto">
+<!-- Header & Global Actions -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-xs font-mono text-slate-500">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>SECURITY AUDIT &amp; IAM CONSOLE</span>
+<span class="text-slate-300">•</span>
+<span>FIPS 140-3 COMPLIANT</span>
+</div>
+<h1 class="font-headline font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">Staff Directory &amp; Access Control</h1>
+<p class="text-sm text-slate-500">Govern administrative credentials, maritime hub scopes, and role permissions across global operations.</p>
+</div>
+<!-- Header Actions -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-slate-500">file_download</span>
+            Export Roster
+          </button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-slate-500">vpn_key</span>
+            Configure SSO
+          </button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0f2744] hover:bg-[#193961] text-white text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+            + Invite Team Member
+          </button>
+</div>
+</div>
+<!-- Priority IAM Notice / Sync Status Strip -->
+<div class="bg-white border border-emerald-200/80 rounded-xl px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-emerald-50/50 to-white">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Enterprise IAM Connected</span>
+<span class="text-xs text-slate-400">•</span>
+<span class="text-sm font-semibold text-slate-900">Azure Active Directory &amp; Okta SCIM sync healthy (Cycle: 4s)</span>
+</div>
+<p class="text-xs text-slate-500 mt-0.5">Rotterdam Marine HQ, Houston Ship Channel, and Jurong Island APAC enforced under RBAC Tier-5.</p>
+</div>
+</div>
+<a class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline shrink-0" href="#">
+          View Policy Dossier <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Metric Summary Cards (4 Bento KPI Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Card 1 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Active Staff Members</span>
+<span class="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-slate-900">24</span>
+<span class="inline-flex items-center text-xs font-semibold text-emerald-600">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> 0 Suspended
+              </span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+<span class="font-mono">RTM 14</span>
+<span class="text-slate-300">•</span>
+<span class="font-mono">HOU 5</span>
+<span class="text-slate-300">•</span>
+<span class="font-mono">SGP 5</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Role Tier Distribution</span>
+<span class="p-1.5 rounded-lg bg-blue-50 text-blue-600">
+<span class="material-symbols-outlined text-[18px]">shield_person</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-slate-900">5</span>
+<span class="text-xs font-medium text-slate-500">Active Roles Assigned</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+<span class="text-slate-500 truncate">2 Super Admins, 4 Admins</span>
+<span class="font-mono font-semibold text-slate-700">18 Operational</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Security &amp; MFA Enforcement</span>
+<span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
+<span class="material-symbols-outlined text-[18px]">phonelink_lock</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-emerald-600">100%</span>
+<span class="inline-flex items-center text-xs font-semibold text-emerald-600">Strict FIDO2</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+<span class="flex items-center gap-1 text-emerald-600 font-medium">
+<span class="material-symbols-outlined text-[14px]">lock</span> Zero Breached Creds
+              </span>
+<span class="font-mono text-slate-400">YubiKey: 16</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Real-Time Sessions</span>
+<span class="p-1.5 rounded-lg bg-amber-50 text-amber-600">
+<span class="material-symbols-outlined text-[18px]">online_prediction</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-slate-900">18</span>
+<span class="inline-flex items-center text-xs font-semibold text-amber-600">Online Now</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+<span class="font-mono">RTM 11</span>
+<span class="text-slate-300">•</span>
+<span class="font-mono">HOU 4</span>
+<span class="text-slate-300">•</span>
+<span class="font-mono">SGP 3</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Segmented Navigation Tabs Bar -->
+<div class="flex flex-wrap items-center gap-1.5 border-b border-slate-200 pb-2">
+<button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-sm flex items-center gap-2" data-tab="tab-roster" type="button">
+<span class="material-symbols-outlined text-[15px]">group</span>
+          Staff Members Directory
+          <span class="px-1.5 py-0.5 rounded-full bg-slate-700 text-white font-mono text-[10px]">24</span>
+</button>
+<button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition-colors flex items-center gap-2" data-tab="tab-matrix" type="button">
+<span class="material-symbols-outlined text-[15px]">shield</span>
+          Role &amp; Permission Matrix
+          <span class="px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-mono text-[10px]">5 Tiers</span>
+</button>
+<button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition-colors flex items-center gap-2" data-tab="tab-scopes" type="button">
+<span class="material-symbols-outlined text-[15px]">travel_explore</span>
+          Security Policies &amp; Hub Scopes
+        </button>
+<button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition-colors flex items-center gap-2" data-tab="tab-audit" type="button">
+<span class="material-symbols-outlined text-[15px]">receipt_long</span>
+          Access Audit Log
+        </button>
+</div>
+<!-- TAB 1: STAFF DIRECTORY TABLE -->
+<div class="space-y-4" id="tab-roster">
+<!-- Main Staff Table Card -->
+<div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+<!-- Table Header Controls / Filters -->
+<div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex-1 relative max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[17px] text-slate-400">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-100/80 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/5 transition-all" placeholder="Filter by name, email, credentials, or hub..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<div class="inline-flex items-center bg-white border border-slate-200 rounded-lg shadow-sm text-xs font-medium text-slate-700 divide-x divide-slate-200">
+<!-- Role Dropdown -->
+<div class="relative flex items-center pl-2.5 pr-2 py-1.5">
+<span class="material-symbols-outlined text-[15px] text-slate-400 mr-1.5">filter_list</span>
+<select class="bg-transparent text-xs font-medium text-slate-700 pr-5 appearance-none focus:outline-none cursor-pointer">
+<option>All Roles (5)</option>
+<option>Super Admin</option>
+<option>Administrator</option>
+<option>Product Manager</option>
+<option>Sales Staff</option>
+<option>Content Editor</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-1">expand_more</span>
+</div>
+<!-- Hub Dropdown -->
+<div class="relative flex items-center pl-2.5 pr-2 py-1.5">
+<span class="material-symbols-outlined text-[15px] text-slate-400 mr-1.5">share_location</span>
+<select class="bg-transparent text-xs font-medium text-slate-700 pr-5 appearance-none focus:outline-none cursor-pointer">
+<option>All Global Hubs</option>
+<option>Rotterdam Marine Hub</option>
+<option>Houston Ship Channel</option>
+<option>Singapore Jurong Island</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-1">expand_more</span>
+</div>
+</div>
+<button class="p-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 rounded-lg transition-colors shadow-sm" title="Refresh Table" type="button">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Staff Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-slate-50/70 border-b border-slate-100 font-semibold text-slate-500 uppercase tracking-wider text-[11px]">
+<tr>
+<th class="py-3 px-4 w-8">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-0 cursor-pointer" type="checkbox"/>
+</th>
+<th class="py-3 px-4">User Profile &amp; Identity</th>
+<th class="py-3 px-3">Department &amp; Operational Hub</th>
+<th class="py-3 px-3">Assigned Role Tier</th>
+<th class="py-3 px-3">Granular Scope Privilege</th>
+<th class="py-3 px-3">Authentication &amp; Activity</th>
+<th class="py-3 px-3">Status</th>
+<th class="py-3 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-600">
+<!-- Row 1: Marcus Vance -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3.5 px-4">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="relative shrink-0">
+<div class="w-8 h-8 rounded-full bg-[#0f2744] text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                          MV
+                        </div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">Marcus Vance</span>
+<span class="font-mono text-[11px] text-slate-400">m.vance@pastelglobal.com</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">Operations Command</span>
+<span class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-amber-600">anchor</span>
+                        Rotterdam Marine Hub (HQ)
+                      </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#0f2744] text-white shadow-xs">
+<span class="material-symbols-outlined text-[13px]">military_tech</span>
+                      Super Admin
+                    </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="max-w-[200px]">
+<span class="font-mono text-[11px] text-slate-800 font-semibold block truncate">Full Global Root Access</span>
+<span class="text-[11px] text-slate-400 block truncate">All Catalogs, Hub Bunkers, IAM</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+<span class="material-symbols-outlined text-[13px]">key</span> FIDO2 Hardware Key
+                      </span>
+<span class="text-[10px] font-mono text-emerald-600">Active (Rotterdam 4A)</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/50">
+<span class="w-1 h-1 rounded-full bg-emerald-500"></span> Active
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit Profile" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Inspect Permissions" type="button">
+<span class="material-symbols-outlined text-[17px]">shield</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Dr. Aris Thorne -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3.5 px-4">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="relative shrink-0">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs shadow-sm">
+                          AT
+                        </div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">Dr. Aris Thorne</span>
+<span class="font-mono text-[11px] text-slate-400">a.thorne@pastelglobal.com</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">Chemical &amp; Materials QA</span>
+<span class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-amber-600">science</span>
+                        Rotterdam HQ Laboratories
+                      </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-brand-700 text-white shadow-xs">
+<span class="material-symbols-outlined text-[13px]">admin_panel_settings</span>
+                      Administrator
+                    </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="max-w-[200px]">
+<span class="font-mono text-[11px] text-slate-800 font-semibold block truncate">Catalogs, TDS/SDS, RFQ</span>
+<span class="text-[11px] text-slate-400 block truncate">Chemical Spec Authority &amp; Certs</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-700">
+<span class="material-symbols-outlined text-[13px]">lock</span> Authenticator App
+                      </span>
+<span class="text-[10px] font-mono text-slate-400">Active 15m ago</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/50">
+<span class="w-1 h-1 rounded-full bg-emerald-500"></span> Active
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit Profile" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Inspect Permissions" type="button">
+<span class="material-symbols-outlined text-[17px]">shield</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Helena Rostova -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3.5 px-4">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="relative shrink-0">
+<div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shadow-sm">
+                          HR
+                        </div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">Helena Rostova</span>
+<span class="font-mono text-[11px] text-slate-400">h.rostova@pastelglobal.com</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">B2B Bunkering Sales</span>
+<span class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-amber-600">local_shipping</span>
+                        Rotterdam Marine Hub
+                      </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs">
+<span class="material-symbols-outlined text-[13px]">point_of_sale</span>
+                      Sales Staff
+                    </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="max-w-[200px]">
+<span class="font-mono text-[11px] text-slate-800 font-semibold block truncate">Customer RFQs &amp; Pro-Formas</span>
+<span class="text-[11px] text-slate-400 block truncate">Client Portfolios, Port Laycans</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+<span class="material-symbols-outlined text-[13px]">key</span> YubiKey 5C NFC
+                      </span>
+<span class="text-[10px] font-mono text-emerald-600">Active (Rotterdam Sales)</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/50">
+<span class="w-1 h-1 rounded-full bg-emerald-500"></span> Active
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit Profile" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Inspect Permissions" type="button">
+<span class="material-symbols-outlined text-[17px]">shield</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Kenneth Wu -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3.5 px-4">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="relative shrink-0">
+<div class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs shadow-sm">
+                          KW
+                        </div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white"></span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">Kenneth Wu</span>
+<span class="font-mono text-[11px] text-slate-400">k.wu@pastelglobal.sg</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">Terminal Logistics</span>
+<span class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-amber-600">warehouse</span>
+                        Singapore Jurong Island
+                      </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/60 shadow-xs">
+<span class="material-symbols-outlined text-[13px]">inventory_2</span>
+                      Product Manager
+                    </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="max-w-[200px]">
+<span class="font-mono text-[11px] text-slate-800 font-semibold block truncate">SKU Master &amp; Image Assets</span>
+<span class="text-[11px] text-slate-400 block truncate">Drum Specifications &amp; Stock Levels</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-700">
+<span class="material-symbols-outlined text-[13px]">lock</span> Authenticator App
+                      </span>
+<span class="text-[10px] font-mono text-slate-400">Last active: 2h ago</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200/50">
+<span class="w-1 h-1 rounded-full bg-amber-500"></span> Away
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit Profile" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Inspect Permissions" type="button">
+<span class="material-symbols-outlined text-[17px]">shield</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Sarah Jenkins -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3.5 px-4">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="relative shrink-0">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs shadow-sm">
+                          SJ
+                        </div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-slate-400 ring-2 ring-white"></span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">Sarah Jenkins</span>
+<span class="font-mono text-[11px] text-slate-400">s.jenkins@pastelglobal.us</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">Energy Fleet Supply</span>
+<span class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-amber-600">oil_barrel</span>
+                        Houston Ship Channel
+                      </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs">
+<span class="material-symbols-outlined text-[13px]">point_of_sale</span>
+                      Sales Staff
+                    </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="max-w-[200px]">
+<span class="font-mono text-[11px] text-slate-800 font-semibold block truncate">Customer RFQs &amp; Port Dispatch</span>
+<span class="text-[11px] text-slate-400 block truncate">Gulf Coast Refineries &amp; Tankers</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-700">
+<span class="material-symbols-outlined text-[13px]">key</span> YubiKey Security Key
+                      </span>
+<span class="text-[10px] font-mono text-slate-400">Last active: Yesterday</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200/60">
+<span class="w-1 h-1 rounded-full bg-slate-400"></span> Offline
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit Profile" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Inspect Permissions" type="button">
+<span class="material-symbols-outlined text-[17px]">shield</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: David Alabi -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3.5 px-4">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="relative shrink-0">
+<div class="w-8 h-8 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center font-bold text-xs shadow-sm">
+                          DA
+                        </div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-slate-400 ring-2 ring-white"></span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">David Alabi</span>
+<span class="font-mono text-[11px] text-slate-400">d.alabi@pastelglobal.com</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">Digital Documentation</span>
+<span class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-amber-600">public</span>
+                        Remote / EMEA Region
+                      </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200/60 shadow-xs">
+<span class="material-symbols-outlined text-[13px]">edit_document</span>
+                      Content Editor
+                    </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="max-w-[200px]">
+<span class="font-mono text-[11px] text-slate-800 font-semibold block truncate">Descriptions &amp; TDS (Draft)</span>
+<span class="text-[11px] text-slate-400 block truncate">Publication requires Admin Approval</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-700">
+<span class="material-symbols-outlined text-[13px]">lock</span> Authenticator App
+                      </span>
+<span class="text-[10px] font-mono text-slate-400">Last active: 3d ago</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200/60">
+<span class="w-1 h-1 rounded-full bg-slate-400"></span> Offline
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit Profile" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Inspect Permissions" type="button">
+<span class="material-symbols-outlined text-[17px]">shield</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Pagination -->
+<div class="px-5 py-3 border-t border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+<div class="flex items-center gap-2">
+<span>Showing <strong>1 – 6</strong> of <strong>24</strong> verified enterprise staff</span>
+<span class="text-slate-300">•</span>
+<span class="font-mono text-emerald-600">Directory synchronized</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-medium transition-colors disabled:opacity-50" disabled="" type="button">
+                Previous
+              </button>
+<span class="px-2.5 py-1 rounded-md bg-[#0f2744] text-white font-semibold">1</span>
+<button class="px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-medium transition-colors" type="button">2</button>
+<button class="px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-medium transition-colors" type="button">3</button>
+<button class="px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-medium transition-colors" type="button">4</button>
+<button class="px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-medium transition-colors" type="button">
+                Next
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 2: ROLE & PERMISSION MATRIX (HIDDEN BY DEFAULT) -->
+<div class="space-y-4 hidden" id="tab-matrix">
+<div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+<div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h2 class="font-headline font-bold text-lg text-slate-900">Granular Permission Matrix by Role</h2>
+<p class="text-xs text-slate-500">Toggle capabilities across 5 operational tiers. Modifications trigger immutable ledger logs.</p>
+</div>
+<span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 font-medium">
+              POLICY: v4.8.2-SEC
+            </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-slate-50/70 border-b border-slate-100 font-semibold text-slate-500 uppercase tracking-wider text-[11px]">
+<tr>
+<th class="py-3 px-5 w-1/3">Permission Capability / Module</th>
+<th class="py-3 px-3 text-center">Super Admin</th>
+<th class="py-3 px-3 text-center">Administrator</th>
+<th class="py-3 px-3 text-center">Product Manager</th>
+<th class="py-3 px-3 text-center">Sales Staff</th>
+<th class="py-3 px-3 text-center">Content Editor</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-600">
+<tr class="bg-slate-50/40 font-semibold text-slate-700">
+<td class="py-2.5 px-5" colspan="6">Product Catalog &amp; Digital Asset Management</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-5">View Product Catalog &amp; Technical Datasheets (TDS/SDS)</td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-5">Create &amp; Edit SKUs, Packaging &amp; Marine Grades</td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-slate-300 text-[18px]">cancel</span></td>
+<td class="text-center"><span class="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">Draft Only</span></td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-5">Delete / Archive Hazardous Material Records</td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-slate-300 text-[18px]">cancel</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-slate-300 text-[18px]">cancel</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-slate-300 text-[18px]">cancel</span></td>
+</tr>
+<tr class="bg-slate-50/40 font-semibold text-slate-700">
+<td class="py-2.5 px-5" colspan="6">Customer Enquiries &amp; RFQ Triage Engine</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-5">View Inbound Customer RFQs &amp; Port Requisitions</td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">Read Only</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-slate-300 text-[18px]">cancel</span></td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-5">Generate &amp; Issue Pro-Forma Quotations (Official PDF)</td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-slate-300 text-[18px]">cancel</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span></td>
+<td class="text-center"><span class="material-symbols-outlined text-slate-300 text-[18px]">cancel</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+<span class="text-slate-500">Last updated 14m ago by Marcus Vance</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold" type="button">Reset</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-[#0f2744] hover:bg-[#193961] text-white font-semibold" type="button">Save Matrix Changes</button>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 3: SECURITY POLICIES & HUB SCOPES (HIDDEN BY DEFAULT) -->
+<div class="space-y-4 hidden" id="tab-scopes">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Hub 1 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline font-bold text-base text-slate-900">Rotterdam Marine HQ</span>
+<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[10px] font-semibold">PRIMARY</span>
+</div>
+<p class="text-xs text-slate-500 mb-4">Direct terminal console access to bunker automation, terminal manifolds, and global master files.</p>
+<div class="space-y-2 text-xs">
+<div class="flex items-center justify-between py-1 border-b border-slate-100">
+<span class="text-slate-500">Allowed IP CIDR:</span>
+<span class="font-mono font-medium text-slate-800">194.109.12.0/24</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-slate-100">
+<span class="text-slate-500">Hardware Token:</span>
+<span class="text-emerald-700 font-semibold">Strict FIDO2</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="text-slate-500">Assigned Staff:</span>
+<span class="font-semibold text-slate-800">14 Members</span>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors" type="button">
+              Configure Perimeter
+            </button>
+</div>
+<!-- Hub 2 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline font-bold text-base text-slate-900">Houston Ship Channel</span>
+<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono text-[10px] font-semibold">REGIONAL</span>
+</div>
+<p class="text-xs text-slate-500 mb-4">Americas bunkering operations, regional sales dispatch, and Gulf coast chemical transfer protocols.</p>
+<div class="space-y-2 text-xs">
+<div class="flex items-center justify-between py-1 border-b border-slate-100">
+<span class="text-slate-500">Allowed IP CIDR:</span>
+<span class="font-mono font-medium text-slate-800">12.180.44.0/26</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-slate-100">
+<span class="text-slate-500">Hardware Token:</span>
+<span class="text-emerald-700 font-semibold">FIDO2 / TOTP</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="text-slate-500">Assigned Staff:</span>
+<span class="font-semibold text-slate-800">5 Members</span>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors" type="button">
+              Configure Perimeter
+            </button>
+</div>
+<!-- Hub 3 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline font-bold text-base text-slate-900">Singapore Jurong Island</span>
+<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono text-[10px] font-semibold">REGIONAL</span>
+</div>
+<p class="text-xs text-slate-500 mb-4">Asia-Pacific hub overseeing drum inventories, high-viscosity marine oil supply, and APAC RFQ triage.</p>
+<div class="space-y-2 text-xs">
+<div class="flex items-center justify-between py-1 border-b border-slate-100">
+<span class="text-slate-500">Allowed IP CIDR:</span>
+<span class="font-mono font-medium text-slate-800">203.116.88.0/24</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-slate-100">
+<span class="text-slate-500">Hardware Token:</span>
+<span class="text-emerald-700 font-semibold">Strict FIDO2</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="text-slate-500">Assigned Staff:</span>
+<span class="font-semibold text-slate-800">5 Members</span>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors" type="button">
+              Configure Perimeter
+            </button>
+</div>
+</div>
+</div>
+<!-- TAB 4: ACCESS AUDIT LOG (HIDDEN BY DEFAULT) -->
+<div class="space-y-4 hidden" id="tab-audit">
+<div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+<div class="p-5 border-b border-slate-100 flex items-center justify-between">
+<div>
+<h2 class="font-headline font-bold text-lg text-slate-900">Immutable Cryptographic Access Ledger</h2>
+<p class="text-xs text-slate-500">Real-time log stream verifying credential exchanges, role switches, and privilege elevations.</p>
+</div>
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors" type="button">
+              Download Encrypted JSON
+            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs font-mono">
+<thead class="bg-slate-50/70 border-b border-slate-100 font-semibold text-slate-500 uppercase tracking-wider text-[11px]">
+<tr>
+<th class="py-3 px-4">Timestamp (UTC)</th>
+<th class="py-3 px-4">Actor / Credential</th>
+<th class="py-3 px-4">Event Type</th>
+<th class="py-3 px-4">Terminal / IP Origin</th>
+<th class="py-3 px-4 text-right">Outcome</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-700">
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4 text-slate-400">2023-11-20 09:42:18</td>
+<td class="py-3 px-4 font-semibold text-slate-900">m.vance@pastelglobal.com</td>
+<td class="py-3 px-4">MFA_KEY_SIGNIN [YubiKey-5C]</td>
+<td class="py-3 px-4 text-slate-500">194.109.12.14 (Rotterdam Hub)</td>
+<td class="py-3 px-4 text-right text-emerald-600 font-bold">SUCCESS (HASH-OK)</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4 text-slate-400">2023-11-20 09:27:04</td>
+<td class="py-3 px-4 font-semibold text-slate-900">a.thorne@pastelglobal.com</td>
+<td class="py-3 px-4">CATALOG_TDS_APPROVAL [SKU-LUB-889]</td>
+<td class="py-3 px-4 text-slate-500">194.109.12.82 (Rotterdam Lab)</td>
+<td class="py-3 px-4 text-right text-emerald-600 font-bold">COMMITTED</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4 text-slate-400">2023-11-20 08:14:52</td>
+<td class="py-3 px-4 font-semibold text-slate-900">h.rostova@pastelglobal.com</td>
+<td class="py-3 px-4">RFQ_PROFORMA_ISSUANCE [RFQ-99214]</td>
+<td class="py-3 px-4 text-slate-500">194.109.12.105 (Rotterdam Sales)</td>
+<td class="py-3 px-4 text-right text-emerald-600 font-bold">DISPATCHED</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    // Tab switching interaction
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+          b.classList.add('text-slate-600', 'hover:bg-slate-200/60');
+          const badge = b.querySelector('span:last-child');
+          if (badge && !badge.classList.contains('material-symbols-outlined')) {
+            badge.classList.remove('bg-slate-700', 'text-white');
+            badge.classList.add('bg-slate-100', 'text-slate-600');
+          }
+        });
+
+        btn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+        btn.classList.remove('text-slate-600', 'hover:bg-slate-200/60');
+        const activeBadge = btn.querySelector('span:last-child');
+        if (activeBadge && !activeBadge.classList.contains('material-symbols-outlined')) {
+          activeBadge.classList.remove('bg-slate-100', 'text-slate-600');
+          activeBadge.classList.add('bg-slate-700', 'text-white');
+        }
+
+        const target = btn.getAttribute('data-tab');
+        ['tab-roster', 'tab-matrix', 'tab-scopes', 'tab-audit'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            if (id === target) {
+              el.classList.remove('hidden');
+            } else {
+              el.classList.add('hidden');
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

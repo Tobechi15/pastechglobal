@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              950: "#070e18",
+              900: "#0b1c30",
+              800: "#0f2744",
+              700: "#193961",
+              600: "#244d82",
+              500: "#3466a8",
+              100: "#e0ecfb",
+              50: "#f0f5fc"
+            },
+            surface: "#f8fafc",
+            "border-subtle": "#e2e8f0"
+          },
+          fontFamily: {
+            headline: ["Chivo", "sans-serif"],
+            sans: ["Inter", "sans-serif"],
+            mono: ["Space Grotesk", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50/70 font-sans text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+<!-- Sidebar Navigation matching Screen 2 Design System -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-[#0b1c30] text-slate-300 z-50 flex-col justify-between hidden lg:flex border-r border-slate-800/80">
+<div class="flex flex-col">
+<!-- Logo Branding Header -->
+<div class="h-16 px-5 flex items-center justify-between border-b border-slate-800/70">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white font-headline font-bold text-base shadow-sm">P</div>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-sm tracking-tight text-white leading-none">PASTEL GLOBAL</span>
+<span class="text-[10px] uppercase font-medium tracking-wider text-slate-400 mt-0.5">Industrial Marine</span>
+</div>
+</div>
+<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-medium">PROD</span>
+</div>
+<!-- Core Modules Navigation -->
+<div class="px-3 py-4">
+<span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 block mb-2">Core Modules</span>
+<nav class="flex flex-col space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">grid_view</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">inventory_2</span>
+<span>Products Catalogue</span>
+</div>
+<span class="font-mono text-[11px] text-slate-300 bg-slate-800/80 px-1.5 py-0.5 rounded">2.4k</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">domain</span>
+<span>Categories &amp; Divisions</span>
+</a>
+<!-- Active Nav Item: Customer RFQs -->
+<a aria-current="page" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium bg-white/10 text-white shadow-sm transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] text-amber-400">request_quote</span>
+<span>Customer RFQs</span>
+</div>
+<span class="font-mono text-[10px] text-amber-300 bg-amber-500/20 px-1.5 py-0.5 rounded-full font-semibold border border-amber-500/30">3 New</span>
+</a>
+</nav>
+</div>
+<!-- Administration Links -->
+<div class="px-3 pt-2">
+<span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 block mb-2">Administration</span>
+<nav class="flex flex-col space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">badge</span>
+<span>Staff &amp; Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">history_edu</span>
+<span>Audit &amp; Activity Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Hub Status Footer -->
+<div class="p-3 border-t border-slate-800/80">
+<div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800/80">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-slate-400 font-medium">Gateway Active</span>
+<span class="flex items-center gap-1.5 text-emerald-400 font-mono text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>99.98%
+          </span>
+</div>
+<div class="flex items-center justify-between text-xs text-slate-200">
+<span class="flex items-center gap-1.5 font-medium truncate">
+<span class="material-symbols-outlined text-[15px] text-slate-400">warehouse</span>Rotterdam Hub
+          </span>
+<span class="text-[10px] font-mono text-slate-400 bg-slate-800 px-1 py-0.5 rounded">RTM</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Layout Wrapper -->
+<div class="pl-0 lg:pl-64 flex flex-col min-h-screen">
+<!-- Top Navigation Header -->
+<header class="sticky top-0 right-0 h-16 bg-white/95 backdrop-blur border-b border-slate-200/80 z-40 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+<div class="flex items-center gap-3">
+<button aria-label="Toggle sidebar" class="lg:hidden p-1.5 rounded-md hover:bg-slate-100 text-slate-600 transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<div class="relative w-64 md:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-slate-400">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-100/80 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/5 transition-all" placeholder="Search RFQs, vessels, IMO, SKUs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-slate-500">tune</span>SLA Rules
+          </button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0f2744] hover:bg-[#193961] text-white text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">post_add</span>New RFQ
+          </button>
+</div>
+<div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+<button class="relative p-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition-colors" type="button">
+<span class="material-symbols-outlined text-[21px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-1">
+<div class="w-8 h-8 rounded-full bg-[#0f2744] text-white flex items-center justify-center font-semibold text-xs ring-2 ring-white">MV</div>
+<div class="hidden md:flex flex-col text-left">
+<span class="text-xs font-semibold text-slate-900 leading-tight">Marcus Vance</span>
+<span class="text-[11px] text-slate-500">Operations Director</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 space-y-6 max-w-7xl w-full mx-auto">
+<!-- Visual Hierarchy: Kicker, Headline, Description, Quick Hub Filters -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-xs font-mono text-slate-500">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>INBOUND LOGISTICS &amp; PROCUREMENT</span>
+<span class="text-slate-300">//</span>
+<span>LIVE TRIAGE</span>
+</div>
+<h1 class="font-headline font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">Customer Enquiry &amp; RFQ Management</h1>
+<p class="text-sm text-slate-500">Triage inbound procurement enquiries, quotation SLAs, vessel laycan deadlines, and dispatch routing.</p>
+</div>
+<!-- Filter Selectors & CSV Export -->
+<div class="flex flex-wrap items-center gap-2">
+<div class="inline-flex items-center bg-white border border-slate-200 rounded-lg shadow-sm text-xs font-medium text-slate-700 divide-x divide-slate-200">
+<div class="relative flex items-center pl-2.5 pr-2 py-1.5">
+<span class="material-symbols-outlined text-[15px] text-slate-400 mr-1.5">calendar_today</span>
+<select class="bg-transparent text-xs font-medium text-slate-700 pr-5 appearance-none focus:outline-none cursor-pointer">
+<option>Today (Live)</option>
+<option selected="">This Month</option>
+<option>Q1 2026</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-1">expand_more</span>
+</div>
+<div class="relative flex items-center pl-2.5 pr-2 py-1.5">
+<span class="material-symbols-outlined text-[15px] text-slate-400 mr-1.5">share_location</span>
+<select class="bg-transparent text-xs font-medium text-slate-700 pr-5 appearance-none focus:outline-none cursor-pointer">
+<option selected="">All Global Hubs</option>
+<option>Rotterdam Marine Hub</option>
+<option>Houston Gulf Terminal</option>
+<option>Singapore Jurong Island</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-1">expand_more</span>
+</div>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-slate-500">file_download</span>Export
+          </button>
+</div>
+</div>
+<!-- Priority SLA Alert Banner matching Screen 2 -->
+<div class="bg-white border border-amber-200/80 rounded-xl px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-amber-50/50 to-white">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center text-amber-700 shrink-0">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold uppercase tracking-wider text-amber-700">Urgent SLA</span>
+<span class="text-xs text-slate-400">•</span>
+<span class="text-sm font-semibold text-slate-900">3 high-priority bunker RFQs require review (&lt; 60m remaining)</span>
+</div>
+<p class="text-xs text-slate-500 mt-0.5">Rotterdam Berth 4A and Jurong Port vessels awaiting clearance.</p>
+</div>
+</div>
+<a class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:text-amber-800 hover:underline shrink-0" href="#rfq-master-table">
+          Review Pending RFQs <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- KPI Strip: 4 Clean Statistic Cards with Soft Borders & White Surfaces -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1: Active RFQ Queue -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Active Inbound RFQs</span>
+<span class="p-1.5 rounded-lg bg-amber-50 text-amber-600">
+<span class="material-symbols-outlined text-[18px]">assignment_late</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-slate-900">186</span>
+<span class="inline-flex items-center text-xs font-semibold text-emerald-600">
+<span class="material-symbols-outlined text-[13px]">arrow_upward</span>+18 today
+              </span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+<span class="font-medium text-slate-700">94.2% inside 2h SLA</span>
+<span class="font-mono text-slate-400">42 New • 68 Review</span>
+</div>
+</div>
+</div>
+<!-- KPI 2: Laycan Critical -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-amber-700 uppercase tracking-wider flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Laycan Critical (&lt;24h)
+            </span>
+<span class="p-1.5 rounded-lg bg-amber-100 text-amber-700">
+<span class="material-symbols-outlined text-[18px]">anchor</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-amber-700">14</span>
+<span class="text-xs font-medium text-slate-500">Berth Calls Urgent</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+<span class="font-mono">8 Berth</span>
+<span class="text-slate-300">•</span>
+<span class="font-mono">6 Anchorage</span>
+<span class="text-slate-300">•</span>
+<span class="font-mono text-amber-700 font-semibold">Immediate</span>
+</div>
+</div>
+</div>
+<!-- KPI 3: Pipeline Quotations -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pipeline Quotations</span>
+<span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-slate-900">$4.28M</span>
+<span class="inline-flex items-center text-xs font-semibold text-emerald-600">+8.4% MoM</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+<span class="font-mono">RTM 52%</span>
+<span class="text-slate-300">•</span>
+<span class="font-mono">HOU 31%</span>
+<span class="text-slate-300">•</span>
+<span class="font-mono">SGP 17%</span>
+</div>
+</div>
+</div>
+<!-- KPI 4: Officer Capacity -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Avg Officer Response</span>
+<span class="p-1.5 rounded-lg bg-blue-50 text-blue-600">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-slate-900">38m</span>
+<span class="text-xs font-medium text-slate-500">SLA Speed Target</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+<span class="flex items-center gap-1.5 text-slate-700 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>6 Officers Active
+              </span>
+<span class="font-mono text-slate-500 font-medium bg-slate-100 px-1.5 py-0.5 rounded">Balanced</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Master-Detail 2-Column Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT COLUMN: RFQ Master List Table (8 Cols) -->
+<div class="lg:col-span-8 space-y-4">
+<div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden" id="rfq-master-table">
+<!-- Table Header Bar with Title and Actions -->
+<div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h2 class="font-headline font-bold text-lg text-slate-900">Inbound Procurement RFQs</h2>
+<p class="text-xs text-slate-500">Real-time triage queue sequenced by laycan deadline and delivery harbor.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px] text-slate-500">tune</span><span>Columns</span>
+</button>
+<button class="px-2.5 py-1.5 bg-[#0f2744] hover:bg-[#193961] text-white rounded-lg text-xs font-semibold transition-colors flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[15px]">forward_to_inbox</span><span>Batch Dispatch</span>
+</button>
+</div>
+</div>
+<!-- Segmented Filter Pills & Port Selector -->
+<div class="px-5 pt-3 pb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/50">
+<div class="flex flex-wrap items-center gap-1.5">
+<button class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white shadow-sm" type="button">
+                  All (186)
+                </button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition-colors flex items-center gap-1.5" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Urgent Laycan (14)
+                </button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition-colors" type="button">
+                  Bulk Material (128)
+                </button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition-colors" type="button">
+                  TDS &amp; Compliance (44)
+                </button>
+</div>
+<!-- Quick Status/Port Dropdown filter -->
+<div class="flex items-center gap-2">
+<div class="relative">
+<select class="pl-2.5 pr-6 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700 appearance-none focus:outline-none cursor-pointer">
+<option>Status: All (5)</option>
+<option>Under Review</option>
+<option>Quoted</option>
+<option>Dispatched</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Batch Selection Status Strip -->
+<div class="px-5 py-2 bg-slate-100/70 border-b border-slate-200/70 flex items-center justify-between text-xs text-slate-600">
+<div class="flex items-center gap-3">
+<label class="flex items-center gap-2 cursor-pointer font-medium">
+<input checked="" class="w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+<span><strong class="text-slate-900 font-mono">1 of 5</strong> selected on page</span>
+</label>
+<span class="text-slate-300">•</span>
+<span class="text-slate-500">Active inspection focused on <strong class="text-slate-800">#9042</strong></span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-[11px] font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[13px]">person_add</span>Reassign
+                </button>
+<span class="text-slate-300">•</span>
+<button class="text-[11px] font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[13px]">download</span>Export CSV
+                </button>
+</div>
+</div>
+<!-- RFQ Master Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-slate-50/70 border-b border-slate-100 font-semibold text-slate-500 uppercase tracking-wider text-[11px]">
+<tr>
+<th class="py-3 px-4 w-9 text-center">
+<input class="w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</th>
+<th class="py-3 px-3">RFQ Ref</th>
+<th class="py-3 px-3">Client &amp; Vessel</th>
+<th class="py-3 px-3">Cargo Spec / Volume</th>
+<th class="py-3 px-3">Port &amp; Laycan</th>
+<th class="py-3 px-3">Status</th>
+<th class="py-3 px-3">Lead</th>
+<th class="py-3 px-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-600">
+<!-- Row 1: Active Selected Row (Maersk Line) -->
+<tr class="bg-amber-50/40 hover:bg-amber-50/70 transition-colors border-l-2 border-l-amber-500 cursor-pointer">
+<td class="py-3.5 px-4 text-center">
+<input checked="" class="w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-slate-900 flex items-center gap-1.5">
+                          #9042
+                          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+</span>
+<span class="inline-flex items-center text-[10px] font-semibold text-amber-700 bg-amber-100/70 border border-amber-200/60 px-1.5 rounded mt-0.5 w-fit">
+                          URGENT
+                        </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900">Maersk Line B.V.</span>
+<span class="text-slate-400 text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">directions_boat</span>MV Nordica Queen
+                        </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-medium text-slate-800">MobilGrease XHP 222</span>
+<span class="font-mono text-slate-500 text-[11px]">40x 18kg Pails (+ Epoxy)</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">Rotterdam 4A</span>
+<span class="text-amber-700 font-medium text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span>&lt; 24h laycan
+                        </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200/50">
+<span class="w-1 h-1 rounded-full bg-amber-500"></span>Reviewing
+                      </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5">
+<div class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-[9px]">HR</div>
+<span class="text-slate-700 font-medium">H. Rostova</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 bg-[#0f2744] hover:bg-[#193961] text-white rounded-md text-xs font-semibold shadow-sm transition-colors" type="button">
+                        Quote
+                      </button>
+</td>
+</tr>
+<!-- Row 2: Stolt Tankers -->
+<tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+<td class="py-3.5 px-4 text-center">
+<input class="w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-slate-900">#9041</span>
+<span class="text-[10px] text-slate-400">Standard</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900">Stolt Tankers USA</span>
+<span class="text-slate-400 text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">directions_boat</span>Stolt Endurance
+                        </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-medium text-slate-800">Unitor™ Gamazyme BTC</span>
+<span class="font-mono text-slate-500 text-[11px]">10x 25L Jerricans</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">Houston Channel</span>
+<span class="text-slate-400 text-[11px]">18-20 Mar</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200/50">
+<span class="w-1 h-1 rounded-full bg-blue-500"></span>Quote Sent
+                      </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5">
+<div class="w-5 h-5 rounded-full bg-[#0f2744] text-white flex items-center justify-center font-bold text-[9px]">MV</div>
+<span class="text-slate-700">M. Vance</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-md text-xs font-semibold transition-colors" type="button">
+                        Open
+                      </button>
+</td>
+</tr>
+<!-- Row 3: Pacific Rim -->
+<tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+<td class="py-3.5 px-4 text-center">
+<input class="w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-slate-900">#9040</span>
+<span class="text-[10px] text-amber-600 font-medium">Priority</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900">Pacific Rim Offshore</span>
+<span class="text-slate-400 text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">anchor</span>FPSO Ruby Horizon
+                        </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-medium text-slate-800">Caltex Multifak® EP 2</span>
+<span class="font-mono text-slate-500 text-[11px]">20x 180kg Drums</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">Jurong Port SGP</span>
+<span class="text-slate-500 font-medium text-[11px]">16 Mar Laycan</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/50">
+<span class="w-1 h-1 rounded-full bg-emerald-500"></span>New
+                      </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5">
+<div class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-[9px]">AT</div>
+<span class="text-slate-700">A. Thorne</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-md text-xs font-semibold transition-colors" type="button">
+                        Open
+                      </button>
+</td>
+</tr>
+<!-- Row 4: Hapag-Lloyd AG -->
+<tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+<td class="py-3.5 px-4 text-center">
+<input class="w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-slate-900">#9039</span>
+<span class="text-[10px] text-slate-400">Regular</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900">Hapag-Lloyd AG</span>
+<span class="text-slate-400 text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">directions_boat</span>Al Jmeliyah (IMO 9708)
+                        </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-medium text-slate-800">Turbine Oil ISO VG 46</span>
+<span class="font-mono text-slate-500 text-[11px]">12 Drums Standard</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">Rotterdam Hub</span>
+<span class="text-slate-400 text-[11px]">22 Mar Laycan</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200/60">
+<span class="w-1 h-1 rounded-full bg-slate-500"></span>Negotiating
+                      </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5">
+<div class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-[9px]">AT</div>
+<span class="text-slate-700">A. Thorne</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-md text-xs font-semibold transition-colors" type="button">
+                        Open
+                      </button>
+</td>
+</tr>
+<!-- Row 5: Shell Marine Logistics -->
+<tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+<td class="py-3.5 px-4 text-center">
+<input class="w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-slate-900">#9038</span>
+<span class="text-[10px] text-emerald-600 font-medium">Fulfilled</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900">Shell Marine Logistics</span>
+<span class="text-slate-400 text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">sailing</span>Barge Delta-7
+                        </span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="font-medium text-slate-800">Seamless Steel Pipe Sch 80</span>
+<span class="font-mono text-slate-500 text-[11px]">40m + Flanges (16 pcs)</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex flex-col">
+<span class="text-slate-800 font-medium">Houston Terminal 2</span>
+<span class="text-slate-400 text-[11px]">25 Mar Laycan</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/50">
+<span class="w-1 h-1 rounded-full bg-emerald-500"></span>Dispatched
+                      </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5">
+<div class="w-5 h-5 rounded-full bg-[#0f2744] text-white flex items-center justify-center font-bold text-[9px]">MV</div>
+<span class="text-slate-700">M. Vance</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-md text-xs font-semibold transition-colors" type="button">
+                        Invoice
+                      </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Bar -->
+<div class="p-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+<div class="flex items-center gap-2">
+<span>Showing <strong class="text-slate-900 font-mono">1-5</strong> of <strong class="text-slate-900 font-mono">186</strong> RFQs</span>
+<span class="text-slate-300">•</span>
+<span>Rows:</span>
+<select class="bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 font-mono text-xs text-slate-700 focus:outline-none">
+<option>5</option>
+<option>15</option>
+<option>50</option>
+</select>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-slate-100 disabled:opacity-40 text-slate-600" disabled="" type="button">
+<span class="material-symbols-outlined text-[17px]">chevron_left</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-[#0f2744] text-white font-mono text-xs font-semibold" type="button">1</button>
+<button class="px-2.5 py-1 rounded hover:bg-slate-100 text-slate-600 font-mono text-xs" type="button">2</button>
+<button class="px-2.5 py-1 rounded hover:bg-slate-100 text-slate-600 font-mono text-xs" type="button">3</button>
+<span class="px-1 text-slate-400">...</span>
+<button class="px-2.5 py-1 rounded hover:bg-slate-100 text-slate-600 font-mono text-xs" type="button">38</button>
+<button class="p-1 rounded hover:bg-slate-100 text-slate-600" type="button">
+<span class="material-symbols-outlined text-[17px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Telemetry Status Strip matching Screen 2 style -->
+<div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-slate-900">Pastel Global Marine Telemetry</span>
+<span class="text-[11px] text-slate-400">Live operational port capacity &amp; bunker barge queues</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 w-full sm:w-auto">
+<div class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<div class="flex flex-col">
+<span class="text-[10px] font-mono text-slate-400">RTM BERTH</span>
+<span class="text-xs font-semibold text-slate-800">96% Cap</span>
+</div>
+</div>
+<div class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<div class="flex flex-col">
+<span class="text-[10px] font-mono text-slate-400">HOU CHANNEL</span>
+<span class="text-xs font-semibold text-slate-800">88% Cap</span>
+</div>
+</div>
+<div class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+<div class="flex flex-col">
+<span class="text-[10px] font-mono text-amber-700">JURONG SGP</span>
+<span class="text-xs font-semibold text-slate-800">72% (~4h)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Inspection Drawer / Detail Card (4 Cols) -->
+<div class="lg:col-span-4 space-y-4">
+<div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-5 space-y-4 relative">
+<!-- Drawer Header: Reference & Urgency Status -->
+<div class="flex items-center justify-between pb-3 border-b border-slate-100">
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-base text-slate-900">RFQ-2026-9042</span>
+<span class="font-mono text-[10px] text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200/70 font-bold uppercase">
+                  URGENT SLA
+                </span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Open full page" type="button">
+<span class="material-symbols-outlined text-[17px]">open_in_new</span>
+</button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Print requisition" type="button">
+<span class="material-symbols-outlined text-[17px]">print</span>
+</button>
+</div>
+</div>
+<!-- Laycan Countdown Pill -->
+<div class="bg-amber-50/70 border border-amber-200/60 rounded-lg p-2.5 flex items-center justify-between text-xs">
+<div class="flex items-center gap-1.5 text-amber-800 font-medium">
+<span class="material-symbols-outlined text-[16px] text-amber-600 animate-pulse">timer</span>
+<span>Countdown: <strong>48m left</strong> to quote</span>
+</div>
+<span class="font-mono text-[11px] font-semibold text-amber-700 bg-amber-100/70 px-1.5 py-0.5 rounded">
+                Laycan &lt;24h
+              </span>
+</div>
+<!-- Vessel Details & Client Profile -->
+<div class="bg-slate-50/70 rounded-lg p-3 border border-slate-100 space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="font-headline font-bold text-sm text-slate-900">Maersk Line B.V.</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200/50">
+<span class="material-symbols-outlined text-[12px]">verified</span>Tier-1 Account
+                </span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-semibold text-slate-400">Vessel &amp; Class</span>
+<span class="font-semibold text-slate-800">MV Nordica Queen</span>
+<span class="text-[11px] font-mono text-slate-400">IMO 9482154 • 18k TEU</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-semibold text-slate-400">Fleet Superintendent</span>
+<span class="font-medium text-slate-800">Capt. H. Lindqvist</span>
+<span class="text-[11px] font-mono text-slate-400">+31 10 592 8800</span>
+</div>
+</div>
+<div class="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs">
+<span class="text-slate-500">Destination Berth:</span>
+<span class="font-mono font-medium text-slate-800">Rotterdam Berth 4A</span>
+</div>
+</div>
+<!-- Line Items Breakdown & Availability Matrix -->
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="font-semibold uppercase tracking-wider text-slate-500 text-[11px]">Requested Line Items (2)</span>
+<span class="text-emerald-600 font-mono text-[11px] font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Stock Confirmed
+                </span>
+</div>
+<!-- Line Item 1 -->
+<div class="p-2.5 rounded-lg border border-slate-200/80 bg-white space-y-1.5">
+<div class="flex items-start justify-between">
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 text-xs block truncate">MobilGrease XHP™ 222</span>
+<span class="text-[11px] text-slate-400">NLGI 2 Marine Lubricant • 40x 18kg Pails</span>
+</div>
+<span class="font-mono text-xs font-bold text-slate-900">$5,680.00</span>
+</div>
+<div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100">
+<span class="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-medium">
+<span class="w-1 h-1 rounded-full bg-emerald-500"></span>In Stock @ RTM (120 avail)
+                  </span>
+<span class="font-mono text-slate-400">$142.00 / pail</span>
+</div>
+</div>
+<!-- Line Item 2 -->
+<div class="p-2.5 rounded-lg border border-slate-200/80 bg-white space-y-1.5">
+<div class="flex items-start justify-between">
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 text-xs block truncate">Marine Epoxy Anti-Fouling 20L</span>
+<span class="text-[11px] text-slate-400">Commercial Hull Coating • 12x 20L Cans</span>
+</div>
+<span class="font-mono text-xs font-bold text-slate-900">$4,620.00</span>
+</div>
+<div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100">
+<span class="inline-flex items-center gap-1 text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded font-medium">
+<span class="w-1 h-1 rounded-full bg-amber-500"></span>Low Stock @ RTM (14 avail)
+                  </span>
+<span class="font-mono text-slate-400">$385.00 / can</span>
+</div>
+</div>
+</div>
+<!-- Pricing Calculation Breakdown -->
+<div class="bg-slate-50/70 p-3 rounded-lg border border-slate-100 space-y-1.5 text-xs">
+<div class="flex items-center justify-between text-slate-500">
+<span>Products Subtotal</span>
+<span class="font-mono text-slate-800">$10,300.00</span>
+</div>
+<div class="flex items-center justify-between text-slate-500">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-slate-400">sailing</span>Berth Barge Dispensation
+                </span>
+<span class="font-mono text-slate-800">$650.00</span>
+</div>
+<div class="pt-2 border-t border-slate-200/60 flex items-center justify-between font-headline">
+<span class="font-bold text-slate-900">Total Pro-Forma (USD)</span>
+<span class="font-bold text-base text-slate-900 font-mono">$10,950.00</span>
+</div>
+</div>
+<!-- Customer Attached Specification Documents -->
+<div class="space-y-2">
+<span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Attached Verification Documents</span>
+<div class="space-y-1.5">
+<div class="p-2 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between text-xs hover:bg-slate-100/70 transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-amber-600 text-[18px]">picture_as_pdf</span>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-slate-900 truncate">Maersk_Voyage_Bunkering_Spec.pdf</span>
+<span class="text-[10px] font-mono text-slate-400">1.8 MB • Client Requisition Form</span>
+</div>
+</div>
+<button class="p-1 text-slate-400 hover:text-slate-700 rounded" title="Download" type="button">
+<span class="material-symbols-outlined text-[15px]">file_download</span>
+</button>
+</div>
+<div class="p-2 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between text-xs hover:bg-slate-100/70 transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-blue-600 text-[18px]">description</span>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-slate-900 truncate">TDS_Safety_Compliance_XHP222.pdf</span>
+<span class="text-[10px] font-mono text-slate-400">1.4 MB • Technical Datasheet</span>
+</div>
+</div>
+<button class="p-1 text-slate-400 hover:text-slate-700 rounded" title="Download" type="button">
+<span class="material-symbols-outlined text-[15px]">file_download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Assignment & Workflow Dropdowns -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div>
+<label class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Assign Lead</label>
+<div class="relative">
+<select class="w-full bg-slate-50 border border-slate-200 rounded-md py-1.5 pl-2 pr-6 text-xs text-slate-800 font-medium appearance-none focus:outline-none cursor-pointer">
+<option selected="">Helena Rostova</option>
+<option>Marcus Vance</option>
+<option>Dr. Aris Thorne</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Queue Status</label>
+<div class="relative">
+<select class="w-full bg-slate-50 border border-slate-200 rounded-md py-1.5 pl-2 pr-6 text-xs text-slate-800 font-medium appearance-none focus:outline-none cursor-pointer">
+<option selected="">In Review</option>
+<option>Quote Ready</option>
+<option>Awaiting Client</option>
+<option>Declined</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Primary CTAs -->
+<div class="space-y-2 pt-2">
+<button class="w-full py-2.5 px-4 bg-[#0f2744] hover:bg-[#193961] text-white rounded-lg text-xs font-semibold shadow-sm transition-all flex items-center justify-center gap-2 group" type="button">
+<span class="material-symbols-outlined text-[17px] text-amber-400">verified</span>
+<span>Generate Formal Pro-Forma Quotation</span>
+<span class="material-symbols-outlined text-[15px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</button>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-3 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold shadow-sm transition-colors flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[15px] text-slate-500">chat</span>
+<span>Contact Supt.</span>
+</button>
+<button class="py-2 px-3 bg-white border border-slate-200 hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-slate-600 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[15px]">close</span>
+<span>Flag / Void</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 213 53% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 53% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 53% 12%;
+    --primary: 213 64% 16%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 96%;
+    --secondary-foreground: 213 40% 18%;
+    --muted: 214 32% 96%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 28% 90%;
+    --input: 214 28% 86%;
+    --ring: 217 91% 60%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: #dbeafe;
+    color: #0f2744;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .label-caps {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.14em];
+  }
+
+  .tech {
+    @apply font-mono text-[12px] tracking-tight;
+  }
+
+  .surface-card {
+    @apply rounded-lg border border-line bg-white shadow-card;
+  }
+
+  .admin-card {
+    @apply rounded-lg border border-line bg-white;
+  }
+
+  .admin-input {
+    @apply h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-signal focus:ring-2 focus:ring-signal/15 disabled:cursor-not-allowed disabled:bg-slate-50;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .data-table thead th {
+    @apply whitespace-nowrap border-b border-line bg-[#F8FAFC] px-4 py-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted;
+  }
+
+  .data-table tbody td {
+    @apply border-b border-line/80 px-4 py-3.5 align-middle text-ink;
+  }
+
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .data-table tbody tr {
+    @apply transition-colors hover:bg-[#F8FAFC];
+  }
+
+  .field-label {
+    @apply mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium;
+  }
+
+  .prose-technical {
+    @apply text-[15px] leading-7 text-ink-muted;
+  }
+
+  .prose-technical p + p {
+    @apply mt-4;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Hide number input spinners in quantity fields */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

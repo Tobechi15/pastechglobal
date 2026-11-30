@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              950: "#070e18",
+              900: "#0b1c30",
+              800: "#0f2744",
+              700: "#193961",
+              600: "#244d82",
+              500: "#3466a8",
+              100: "#e0ecfb",
+              50: "#f0f5fc"
+            },
+            surface: "#f8fafc",
+            "border-subtle": "#e2e8f0"
+          },
+          fontFamily: {
+            headline: ["Chivo", "sans-serif"],
+            sans: ["Inter", "sans-serif"],
+            mono: ["Space Grotesk", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50/70 font-sans text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+<!-- Mobile Sidebar Overlay Backdrop -->
+<div class="fixed inset-0 bg-slate-900/40 z-40 lg:hidden hidden backdrop-blur-xs transition-opacity" id="sidebar-backdrop" onclick="document.getElementById('mobile-sidebar').classList.add('-translate-x-full'); this.classList.add('hidden')"></div>
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-[#0b1c30] text-slate-300 z-50 flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-200 border-r border-slate-800/80" id="mobile-sidebar">
+<div class="flex flex-col">
+<!-- App Brand Header -->
+<div class="h-16 px-5 flex items-center justify-between border-b border-slate-800/70">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white font-headline font-bold text-base shadow-sm">P</div>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-sm tracking-tight text-white leading-none">PASTEL GLOBAL</span>
+<span class="text-[10px] uppercase font-medium tracking-wider text-slate-400 mt-0.5">Industrial Marine</span>
+</div>
+</div>
+<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-medium">PROD</span>
+</div>
+<!-- Core Modules Nav -->
+<div class="px-3 py-4">
+<span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 block mb-2">Core Modules</span>
+<nav class="flex flex-col space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">grid_view</span>
+<span>Dashboard</span>
+</a>
+<!-- Active Products Catalogue item -->
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium bg-white/10 text-white shadow-sm transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] text-amber-400">inventory_2</span>
+<span>Products Catalogue</span>
+</div>
+<span class="font-mono text-[11px] text-slate-300 bg-slate-800/80 px-1.5 py-0.5 rounded">2.4k</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">domain</span>
+<span>Categories &amp; Divisions</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">request_quote</span>
+<span>Customer RFQs</span>
+</div>
+<span class="font-mono text-[10px] text-amber-300 bg-amber-500/20 px-1.5 py-0.5 rounded-full font-semibold border border-amber-500/30">3 New</span>
+</a>
+</nav>
+</div>
+<!-- Administration Nav -->
+<div class="px-3 pt-2">
+<span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 block mb-2">Administration</span>
+<nav class="flex flex-col space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">badge</span>
+<span>Staff &amp; Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">history_edu</span>
+<span>Audit &amp; Activity Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] group-hover:text-slate-200">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Bottom Hub Gateway Status -->
+<div class="p-3 border-t border-slate-800/80">
+<div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800/80">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-slate-400 font-medium">Gateway Active</span>
+<span class="flex items-center gap-1.5 text-emerald-400 font-mono text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>99.98%
+          </span>
+</div>
+<div class="flex items-center justify-between text-xs text-slate-200">
+<span class="flex items-center gap-1.5 font-medium truncate">
+<span class="material-symbols-outlined text-[15px] text-slate-400">warehouse</span>Rotterdam Hub
+          </span>
+<span class="text-[10px] font-mono text-slate-400 bg-slate-800 px-1 py-0.5 rounded">RTM</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrap -->
+<div class="pl-0 lg:pl-64 flex flex-col min-h-screen">
+<!-- Top Header -->
+<header class="sticky top-0 right-0 h-16 bg-white/95 backdrop-blur border-b border-slate-200/80 z-40 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+<div class="flex items-center gap-3">
+<button aria-label="Toggle sidebar" class="lg:hidden p-1.5 rounded-md hover:bg-slate-100 text-slate-600 transition-colors" onclick="document.getElementById('mobile-sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<div class="relative w-64 md:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-slate-400">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-100/80 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/5 transition-all" placeholder="Search SKUs, POs, clients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-slate-500">add</span>Add Product
+          </button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0f2744] hover:bg-[#193961] text-white text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">post_add</span>New RFQ
+          </button>
+</div>
+<div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+<button class="relative p-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition-colors" type="button">
+<span class="material-symbols-outlined text-[21px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-1">
+<div class="w-8 h-8 rounded-full bg-[#0f2744] text-white flex items-center justify-center font-semibold text-xs ring-2 ring-white">MV</div>
+<div class="hidden md:flex flex-col text-left">
+<span class="text-xs font-semibold text-slate-900 leading-tight">Marcus Vance</span>
+<span class="text-[11px] text-slate-500">Operations Director</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Body -->
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 space-y-6 max-w-7xl w-full mx-auto">
+<!-- Header & Action Row -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-xs font-mono text-slate-500">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>OPERATIONAL CLUSTER 01</span>
+<span class="text-slate-300">•</span>
+<span>PRODUCTS CATALOGUE</span>
+</div>
+<h1 class="font-headline font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">Product Listing &amp; Inventory Management</h1>
+<p class="text-sm text-slate-500">Manage industrial SKUs, multi-image galleries, stock availability, and TDS/SDS compliance across global hubs.</p>
+</div>
+<!-- Header Actions -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-slate-500">file_download</span>
+<span>Export Catalogue</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-slate-500">upload_file</span>
+<span>Batch Upload</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0f2744] hover:bg-[#193961] text-white rounded-lg text-xs font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add New Product</span>
+</button>
+</div>
+</div>
+<!-- KPI Summary Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total SKUs</span>
+<span class="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-slate-900">2,418</span>
+<span class="inline-flex items-center text-xs font-semibold text-emerald-600">
+<span class="material-symbols-outlined text-[13px]">arrow_upward</span>+14 this wk
+              </span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+<span class="font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/50">100% Indexed</span>
+<span class="text-slate-400 text-[11px]">3 Global Hubs</span>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Active &amp; Published</span>
+<span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-slate-900">2,290</span>
+<span class="text-xs font-medium text-slate-500">Live in catalog</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+<span class="font-medium text-emerald-700">94.7% Complete</span>
+<span class="font-mono text-slate-400">Ready for RFQ</span>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Drafts &amp; Pending QA</span>
+<span class="p-1.5 rounded-lg bg-amber-50 text-amber-600">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-slate-900">84</span>
+<span class="text-xs font-medium text-amber-600">Needs Review</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+<span class="font-mono text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200/60 text-[11px]">12 Awaiting Images</span>
+<span class="text-slate-400 text-[11px]">8 Incomplete SDS</span>
+</div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Low / Critical Stock</span>
+<span class="p-1.5 rounded-lg bg-rose-50 text-rose-600">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline font-bold text-2xl text-rose-600">44</span>
+<span class="inline-flex items-center text-xs font-semibold text-rose-600">Reorder Alert</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+<span class="font-mono text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200/50 text-[11px]">Across 3 Hubs</span>
+<span class="text-slate-400 text-[11px]">6 Urgent Replenish</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Filters & Search Toolbar -->
+<div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 space-y-3">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
+<div class="lg:col-span-4 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-slate-400">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-lg text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/5 transition-all" placeholder="Search by SKU, product name, OEM brand, or batch ID..." type="text"/>
+</div>
+<div class="lg:col-span-2 relative">
+<select class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:bg-white cursor-pointer appearance-none pr-7">
+<option>All Divisions</option>
+<option>Industrial Lubricants</option>
+<option>Marine Maintenance</option>
+<option>Protective Coatings</option>
+<option>Rigging &amp; Hardware</option>
+<option>Structural Steel</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+<div class="lg:col-span-2 relative">
+<select class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:bg-white cursor-pointer appearance-none pr-7">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Draft</option>
+<option>Archived</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+<div class="lg:col-span-2 relative">
+<select class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:bg-white cursor-pointer appearance-none pr-7">
+<option>Stock Level: All</option>
+<option>In Stock</option>
+<option>Bulk RFQ Only</option>
+<option>Made to Order</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+<div class="lg:col-span-2 relative">
+<select class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:bg-white cursor-pointer appearance-none pr-7">
+<option>Hub: All</option>
+<option>Rotterdam (RTM)</option>
+<option>Houston (HOU)</option>
+<option>Singapore (SGP)</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-slate-400 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+</div>
+<!-- Quick Filter Pills -->
+<div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100" id="quick-filter-pills">
+<span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1.5">Quick Filters:</span>
+<button class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white shadow-sm transition-colors" data-pill="" type="button">All (2,418)</button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors flex items-center gap-1" data-pill="" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Missing Images (24)
+          </button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors" data-pill="" type="button">Hazmat Class 3 &amp; 9</button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors" data-pill="" type="button">Published Today</button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors" data-pill="" type="button">Low Stock Alerts</button>
+</div>
+</div>
+<!-- Main Products Inventory Table Card -->
+<div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+<!-- Sleek Bulk Action Bar -->
+<div class="bg-slate-900 text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-3" id="bulk-action-bar">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-amber-400">check_box</span>
+<span class="text-xs font-semibold"><span id="selected-count">3</span> products selected</span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5">
+<button class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">publish</span>Publish
+            </button>
+<button class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">edit_note</span>Set Draft
+            </button>
+<button class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">category</span>Assign Category
+            </button>
+<button class="px-2.5 py-1 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium transition-colors flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[15px]">archive</span>Archive
+            </button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-slate-50/70 border-b border-slate-100 font-semibold text-slate-500 uppercase tracking-wider text-[11px]">
+<tr>
+<th class="py-3 px-4 w-8">
+<input class="w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" id="select-all-checkbox" type="checkbox"/>
+</th>
+<th class="py-3 px-3">Product Details &amp; SKU</th>
+<th class="py-3 px-3">Division</th>
+<th class="py-3 px-3">Gallery Assets</th>
+<th class="py-3 px-3">Packaging &amp; MOQ</th>
+<th class="py-3 px-3">Status &amp; Availability</th>
+<th class="py-3 px-3">Compliance</th>
+<th class="py-3 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-600">
+<!-- Row 1: MobilGrease -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4">
+<input checked="" class="row-checkbox w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover bg-slate-100 border border-slate-200/60 shrink-0" data-alt="Industrial MobilGrease XHP 222 red grease pail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAy7ziLy_1xjBtg9ZeG5Cl-KLGOZ7hOFbNOwcutY3RVtCMKtJdsQcjVeJMqhpC9PSdYP_dbcrkd4mPozZuhx83_hTLdJcHfN5Eo9s43tZtO36hHSoPz9aEl2-DBkrcrdqSqgfiwTz9SlqhTgcWqEg7lULhuGmji6duanMHjqwF9RYHddqf62DjOadY2jq2Hg4alOM2KI2Kfj6qoQkHJG9ZvHgh_1IKg2X4HJLD4Sb4qe-CzbA51LLzHQ"/>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">MobilGrease XHP™ 222</span>
+<span class="font-mono text-[11px] text-slate-400">MOB-XHP-222 • Batch: J031142</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="text-slate-700 font-medium">Industrial Lubricants</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono bg-slate-100 text-slate-700">6 assets</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Primary image active"></span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-medium text-slate-800 block">18 KG Pail</span>
+<span class="font-mono text-[10px] text-slate-400">MOQ 5 pails</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/50 w-fit">
+<span class="w-1 h-1 rounded-full bg-emerald-500"></span>Active • In Stock
+                    </span>
+<span class="font-mono text-[10px] text-slate-400">Hubs: RTM, HOU, SGP</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">verified</span>TDS + SDS Verified
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit" type="button"><span class="material-symbols-outlined text-[17px]">edit</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Preview" type="button"><span class="material-symbols-outlined text-[17px]">visibility</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="More" type="button"><span class="material-symbols-outlined text-[17px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Caltex Multifak -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4">
+<input checked="" class="row-checkbox w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover bg-slate-100 border border-slate-200/60 shrink-0" data-alt="Industrial blue 16kg metal drum of Caltex Multifak EP 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9wQUvfpse1Q98JQV4EvL1wWj27Lt2ghu82_BtQfDWFtVTwYeaYZzDR5taN1bkNUsCzXlu0UM2drjNm741rDQaH-WH9q7gzvY5rH_4tJVl6V6nIJA6nnJyFPgDARLn_0jku3QXtP0MV_Baje_9krI7vnStYyLRQ5T0gv691iC2DvzcBirIY6s6yxUyQ4w62Rp17Xrt2x26zJJXVrKzCDv17fiIn4Ngm3M272ZabiYSsqqH9QU1k28XAg"/>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">Caltex Multifak® EP 2</span>
+<span class="font-mono text-[11px] text-slate-400">CHV-MFAK-EP2 • Batch: 2500198359</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="text-slate-700 font-medium">Industrial Lubricants</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono bg-slate-100 text-slate-700">5 assets</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-medium text-slate-800 block">16 KG Drum</span>
+<span class="font-mono text-[10px] text-slate-400">MOQ 10 drums</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/50 w-fit">
+<span class="w-1 h-1 rounded-full bg-emerald-500"></span>Active • In Stock
+                    </span>
+<span class="font-mono text-[10px] text-slate-400">Hubs: RTM, SGP</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">verified</span>TDS + SDS Verified
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit" type="button"><span class="material-symbols-outlined text-[17px]">edit</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Preview" type="button"><span class="material-symbols-outlined text-[17px]">visibility</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="More" type="button"><span class="material-symbols-outlined text-[17px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Unitor Gamazyme -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4">
+<input checked="" class="row-checkbox w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover bg-slate-100 border border-slate-200/60 shrink-0" data-alt="25L green HDPE jerrican of Unitor Gamazyme BTC" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUYExnh20w84cXffiAaW762iB-4ohbiWXGFD_Jzaphs4NzIqCVAf7zj5_RG1RJeOPBvNUsDIDvWdXUNUpoY8BHXLz2RfvqSnyJii70DsqrwD_9cC8AxlOKa0YNXV0nGJko5AVCYH5gDVmTl5pg3C3HaXvSYqVD4aKfIMJn9e5s7w40JjXDe0lo7xlPLRJeE3qtMcbnL-TuI43dtHFXv-k6QriNjOZj9N_Sznn0ltXWRfzZLBkd8mbaSA"/>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">Unitor™ Gamazyme BTC 25L</span>
+<span class="font-mono text-[11px] text-slate-400">UNI-GMZ-BTC25</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="text-slate-700 font-medium">Marine Chemicals</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono bg-slate-100 text-slate-700">6 assets</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-medium text-slate-800 block">25 L Jerrican</span>
+<span class="font-mono text-[10px] text-slate-400">MOQ 4 jerricans</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200/50 w-fit">
+<span class="w-1 h-1 rounded-full bg-blue-500"></span>Active • Bulk RFQ Only
+                    </span>
+<span class="font-mono text-[10px] text-slate-400">Port laycan stock</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">verified</span>TDS + SDS Verified
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit" type="button"><span class="material-symbols-outlined text-[17px]">edit</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Preview" type="button"><span class="material-symbols-outlined text-[17px]">visibility</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="More" type="button"><span class="material-symbols-outlined text-[17px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Marine Epoxy Anti-Fouling -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4">
+<input class="row-checkbox w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200/60 flex items-center justify-center text-slate-400 shrink-0">
+<span class="material-symbols-outlined text-[18px]">format_paint</span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">Marine Epoxy Anti-Fouling 20L</span>
+<span class="font-mono text-[11px] text-slate-400">CTG-EPX-AF20</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="text-slate-700 font-medium">Protective Coatings</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono bg-amber-50 text-amber-700 border border-amber-200/60">4 (Missing angle)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-medium text-slate-800 block">20 L Pail</span>
+<span class="font-mono text-[10px] text-slate-400">MOQ 6 pails</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200/60 w-fit">
+<span class="w-1 h-1 rounded-full bg-amber-500"></span>Draft • Low Stock
+                    </span>
+<span class="font-mono text-[10px] text-rose-500 font-medium">Hub: HOU (18 pails left)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 font-mono text-[10px] text-amber-700 bg-amber-50 border border-amber-200/60 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">schedule</span>SDS Pending
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit" type="button"><span class="material-symbols-outlined text-[17px]">edit</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Preview" type="button"><span class="material-symbols-outlined text-[17px]">visibility</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="More" type="button"><span class="material-symbols-outlined text-[17px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Mooring Shackle -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4">
+<input class="row-checkbox w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200/60 flex items-center justify-center text-slate-400 shrink-0">
+<span class="material-symbols-outlined text-[18px]">anchor</span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">Heavy-Duty Mooring Shackle 55T</span>
+<span class="font-mono text-[11px] text-slate-400">RIG-SHK-55T</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="text-slate-700 font-medium">Rigging &amp; Hardware</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono bg-slate-100 text-slate-700">8 assets</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-medium text-slate-800 block">Unit</span>
+<span class="font-mono text-[10px] text-slate-400">MOQ 2 units</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/50 w-fit">
+<span class="w-1 h-1 rounded-full bg-emerald-500"></span>Active • In Stock
+                    </span>
+<span class="font-mono text-[10px] text-slate-400">Hubs: RTM, HOU</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">verified</span>MTC + DNV GL
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit" type="button"><span class="material-symbols-outlined text-[17px]">edit</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Preview" type="button"><span class="material-symbols-outlined text-[17px]">visibility</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="More" type="button"><span class="material-symbols-outlined text-[17px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Turbine Oil -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4">
+<input class="row-checkbox w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200/60 flex items-center justify-center text-slate-400 shrink-0">
+<span class="material-symbols-outlined text-[18px]">oil_barrel</span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">High-Temp Turbine Oil ISO VG 46</span>
+<span class="font-mono text-[11px] text-slate-400">LUB-TRB-VG46</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="text-slate-700 font-medium">Industrial Lubricants</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono bg-slate-100 text-slate-700">5 assets</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-medium text-slate-800 block">200 L Drum</span>
+<span class="font-mono text-[10px] text-slate-400">MOQ 2 drums</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200/50 w-fit">
+<span class="w-1 h-1 rounded-full bg-blue-500"></span>Active • Bulk RFQ Only
+                    </span>
+<span class="font-mono text-[10px] text-slate-400">Hub: RTM</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">verified</span>TDS + SDS Verified
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit" type="button"><span class="material-symbols-outlined text-[17px]">edit</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Preview" type="button"><span class="material-symbols-outlined text-[17px]">visibility</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="More" type="button"><span class="material-symbols-outlined text-[17px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 7: Steel Pipe -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4">
+<input class="row-checkbox w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200/60 flex items-center justify-center text-slate-400 shrink-0">
+<span class="material-symbols-outlined text-[18px]">line_weight</span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-900 block truncate">Seamless Carbon Steel Pipe Sch 80</span>
+<span class="font-mono text-[11px] text-slate-400">RIG-PIP-SC80</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="text-slate-700 font-medium">Structural Steel</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono bg-slate-100 text-slate-700">4 assets</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-medium text-slate-800 block">6m Length</span>
+<span class="font-mono text-[10px] text-slate-400">MOQ 20 lengths</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200/60 w-fit">
+<span class="w-1 h-1 rounded-full bg-slate-400"></span>Active • Made to Order
+                    </span>
+<span class="font-mono text-[10px] text-slate-400">Lead time: 7-10d</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">verified</span>Mill Test Cert
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit" type="button"><span class="material-symbols-outlined text-[17px]">edit</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Preview" type="button"><span class="material-symbols-outlined text-[17px]">visibility</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="More" type="button"><span class="material-symbols-outlined text-[17px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 8: Degreaser (Archived) -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-4">
+<input class="row-checkbox w-3.5 h-3.5 rounded border-slate-300 text-[#0f2744] focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200/60 flex items-center justify-center text-slate-400 shrink-0">
+<span class="material-symbols-outlined text-[18px]">clean_hands</span>
+</div>
+<div class="min-w-0">
+<span class="font-semibold text-slate-600 block truncate">Industrial Bilge Degreaser 200L</span>
+<span class="font-mono text-[11px] text-slate-400">MAR-BLG-200L</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="text-slate-500 font-medium">Marine Maintenance</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono bg-slate-100 text-slate-500">7 assets</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-medium text-slate-500 block">200 L Drum</span>
+<span class="font-mono text-[10px] text-slate-400">MOQ 2 drums</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-500 border border-slate-200/60 w-fit">
+<span class="w-1 h-1 rounded-full bg-slate-400"></span>Archived • Discontinued
+                    </span>
+<span class="font-mono text-[10px] text-slate-400">Replaced by GMZ-BTC</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 font-mono text-[10px] text-slate-500 bg-slate-100 border border-slate-200/60 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">verified</span>Legacy Dossier
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Edit" type="button"><span class="material-symbols-outlined text-[17px]">edit</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="Preview" type="button"><span class="material-symbols-outlined text-[17px]">visibility</span></button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 transition-colors" title="More" type="button"><span class="material-symbols-outlined text-[17px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Modern Pagination Footer -->
+<div class="bg-slate-50/60 border-t border-slate-100 px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+<span class="text-slate-500">
+            Showing <span class="font-mono font-semibold text-slate-800">1–8</span> of <span class="font-mono font-semibold text-slate-800">2,418</span> industrial SKUs
+          </span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded-md bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 font-medium transition-colors" type="button">Previous</button>
+<button class="px-2.5 py-1 rounded-md bg-[#0f2744] text-white font-mono font-semibold shadow-xs" type="button">1</button>
+<button class="px-2.5 py-1 rounded-md bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-mono transition-colors" type="button">2</button>
+<button class="px-2.5 py-1 rounded-md bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-mono transition-colors" type="button">3</button>
+<span class="px-1 text-slate-400 font-mono">...</span>
+<button class="px-2.5 py-1 rounded-md bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-mono transition-colors" type="button">303</button>
+<button class="px-2.5 py-1 rounded-md bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 font-medium transition-colors" type="button">Next</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    (function () {
+      const selectAll = document.getElementById('select-all-checkbox');
+      const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+      const selectedCountEl = document.getElementById('selected-count');
+
+      function updateCount() {
+        const checked = document.querySelectorAll('.row-checkbox:checked').length;
+        if (selectedCountEl) selectedCountEl.textContent = checked;
+        if (selectAll) selectAll.checked = checked === rowCheckboxes.length && rowCheckboxes.length > 0;
+      }
+
+      if (selectAll) {
+        selectAll.addEventListener('change', function () {
+          rowCheckboxes.forEach(cb => { cb.checked = selectAll.checked; });
+          updateCount();
+        });
+      }
+
+      rowCheckboxes.forEach(cb => {
+        cb.addEventListener('change', updateCount);
+      });
+
+      const pills = document.querySelectorAll('#quick-filter-pills [data-pill]');
+      pills.forEach(pill => {
+        pill.addEventListener('click', function () {
+          pills.forEach(p => {
+            p.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+            p.classList.add('text-slate-600', 'hover:bg-slate-100');
+          });
+          pill.classList.remove('text-slate-600', 'hover:bg-slate-100');
+          pill.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+        });
+      });
+    })();
+  </script>
+</body></html>

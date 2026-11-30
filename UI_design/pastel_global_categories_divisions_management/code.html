@@ -1,0 +1,705 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed": "#dbe1ff", "surface-container-high": "#dce9ff", "on-primary-fixed": "#021c39", "surface-container": "#e5eeff", "primary-fixed": "#d4e3ff", "surface-container-highest": "#d3e4fe", "surface-tint": "#4a5f7f", "outline-variant": "#c4c6ce", "surface-container-lowest": "#ffffff", "tertiary": "#000e36", "inverse-primary": "#b2c8ed", "primary-container": "#0f2744", "primary-fixed-dim": "#b2c8ed", "on-error-container": "#93000a", "on-surface": "#0b1c30", "secondary": "#ad3217", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#003ea8", "on-tertiary": "#ffffff", "secondary-container": "#ff6d4d", "error-container": "#ffdad6", "on-primary-container": "#798fb1", "on-secondary": "#ffffff", "on-secondary-container": "#681000", "on-background": "#0b1c30", "surface-variant": "#d3e4fe", "on-secondary-fixed-variant": "#8b1901", "error": "#ba1a1a", "inverse-on-surface": "#eaf1ff", "inverse-surface": "#213145", "secondary-fixed": "#ffdad3", "on-primary-fixed-variant": "#324866", "outline": "#74777e", "on-surface-variant": "#44474d", "secondary-fixed-dim": "#ffb4a4", "background": "#f8f9ff", "on-tertiary-container": "#5b87ff", "tertiary-fixed-dim": "#b4c5ff", "on-secondary-fixed": "#3d0600", "on-error": "#ffffff", "surface-container-low": "#eff4ff", "tertiary-container": "#002162", "surface": "#f8f9ff", "primary": "#001229", "surface-dim": "#cbdbf5", "surface-bright": "#f8f9ff", "on-tertiary-fixed": "#00174b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "0.5rem", "gutter-mobile": "0.75rem", "space-lg": "1.5rem", "gutter": "1.5rem", "margin": "2rem", "space-xs": "0.25rem", "margin-mobile": "1rem", "space-xl": "2.5rem", "space-md": "1rem" }, "fontFamily": { "headline-lg": [ "Chivo" ], "headline-xl-mobile": [ "Chivo" ], "body-md": [ "Inter" ], "headline-sm": [ "Chivo" ], "code-tech": [ "Space Grotesk" ], "headline-xl": [ "Chivo" ], "label-lg": [ "Space Grotesk" ], "body-sm": [ "Inter" ], "headline-md": [ "Chivo" ], "headline-lg-mobile": [ "Chivo" ], "label-md": [ "Space Grotesk" ], "body-lg": [ "Inter" ] }, "fontSize": { "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "700" } ], "headline-xl-mobile": [ "30px", { "lineHeight": "38px", "fontWeight": "800" } ], "body-md": [ "14px", { "lineHeight": "22px", "fontWeight": "400" } ], "headline-sm": [ "18px", { "lineHeight": "24px", "fontWeight": "600" } ], "code-tech": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "headline-xl": [ "44px", { "lineHeight": "52px", "fontWeight": "800" } ], "label-lg": [ "13px", { "lineHeight": "18px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-md": [ "22px", { "lineHeight": "28px", "fontWeight": "700" } ], "headline-lg-mobile": [ "24px", { "lineHeight": "32px", "fontWeight": "700" } ], "label-md": [ "11px", { "lineHeight": "16px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "26px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-surface-container-highest"><aside class="fixed left-0 top-0 h-full w-72 bg-primary z-50 flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.12)] hidden lg:flex"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between bg-primary-container"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-on-secondary font-headline-sm text-headline-sm">P</div><div><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight block leading-tight">PASTEL GLOBAL</span><span class="font-label-md text-label-md text-on-primary-container tracking-wider uppercase block">Industrial Supply</span></div></div><span class="font-label-md text-label-md bg-secondary text-on-secondary px-space-xs py-0.5 rounded">OPS</span></div><div class="px-space-md py-space-sm bg-tertiary"><div class="flex items-center justify-between"><span class="font-label-md text-label-md text-on-tertiary-container uppercase tracking-widest">Console Scope</span><span class="font-code-tech text-code-tech text-on-tertiary bg-tertiary-container px-space-xs py-0.5 rounded">ENTERPRISE-v4.2</span></div></div><div class="px-space-md py-space-sm"><span class="font-label-md text-label-md text-outline uppercase tracking-wider block mb-space-xs px-space-xs">Core Modules</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-primary-container text-on-primary font-headline-sm"><a class="block px-space-sm py-space-xs rounded text-outline-variant hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="block px-space-sm py-space-xs rounded text-outline-variant hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="products-catalogue" href="#">Products Catalogue</a><a aria-current="page" class="block px-space-sm py-space-xs rounded transition-all bg-primary-container text-on-primary font-headline-sm" data-path="categories-management" href="#">Categories &amp; Divisions</a><a class="block px-space-sm py-space-xs rounded text-outline-variant hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="customer-rfqs" href="#">Customer RFQs</a></nav></div><div class="px-space-md py-space-xs"><span class="font-label-md text-label-md text-outline uppercase tracking-wider block mb-space-xs px-space-xs">Administration</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-primary-container text-on-primary font-headline-sm"><a class="block px-space-sm py-space-xs rounded text-outline-variant hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="staff-management" href="#">Staff Management</a><a class="block px-space-sm py-space-xs rounded text-outline-variant hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="role-permissions" href="#">Role Permissions</a><a class="block px-space-sm py-space-xs rounded text-outline-variant hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="audit-and-logs" href="#">Audit &amp; Logs</a><a class="block px-space-sm py-space-xs rounded text-outline-variant hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="system-settings" href="#">System Settings</a></nav></div></div><div class="p-space-md bg-tertiary flex flex-col gap-space-sm"><div class="bg-primary-container p-space-xs rounded"><div class="flex items-center justify-between mb-1"><span class="font-label-md text-label-md text-on-primary-container">Hub Gateway</span><div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-code-tech text-code-tech text-on-primary">99.98%</span></div></div><div class="flex items-center justify-between text-on-primary font-body-sm text-body-sm"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-on-primary-container">warehouse</span>Rotterdam Marine Hub</span><span class="material-symbols-outlined text-[14px] text-outline-variant">unfold_more</span></div></div><div class="flex items-center justify-between text-outline-variant pt-space-xs"><div class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">wifi_tethering</span><span class="font-label-md text-label-md">Fleet Online</span></div><button class="p-1 hover:bg-primary-container rounded transition-colors text-outline-variant hover:text-on-primary" type="button"><span class="material-symbols-outlined text-[16px]">keyboard_double_arrow_left</span></button></div></div></aside><div class="lg:pl-72"><header class="fixed top-0 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg left-0 lg:left-72"><div class="flex items-center gap-space-md"><button aria-label="Toggle navigation" class="lg:hidden p-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">menu</span></button><div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-[18px] text-outline">anchor</span><span>Pastel Global Admin</span><span class="text-outline">/</span><span class="text-on-surface font-headline-sm text-headline-sm">Operations Command</span></div><div class="relative hidden md:block w-64 xl:w-96"><span class="material-symbols-outlined absolute left-space-xs top-1/2 -translate-y-1/2 text-[18px] text-outline">search</span><input class="w-full pl-8 pr-space-sm py-1.5 bg-surface-container-low rounded font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-sm" placeholder="Search SKUs, PO numbers, RFQs, batch codes..." type="text"></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><button class="items-center gap-1 px-space-sm py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors hidden sm:flex" type="button"><span class="material-symbols-outlined text-[16px]">add_box</span>+ Add Product</button><button class="flex items-center gap-1 px-space-sm py-1.5 rounded bg-secondary hover:bg-secondary-container text-on-secondary font-label-lg text-label-lg transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">post_add</span>New RFQ</button></div><div class="relative flex items-center"><button class="p-2 text-on-surface-variant hover:text-on-surface relative" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 bg-secondary text-on-secondary font-code-tech text-[10px] leading-none flex items-center justify-center rounded-full">4</span></button></div><div class="flex items-center gap-space-sm pl-space-sm"><div class="text-right hidden xl:block"><span class="block font-headline-sm text-body-md text-on-surface leading-tight">Marcus Vance</span><span class="block font-label-md text-label-md text-on-surface-variant">Super Admin · Ops Dir</span></div><div class="relative"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-secondary-container shadow-[0_0_0_2px_#ffffff]"></span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Architecture Header Banner -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex flex-col gap-space-sm shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">
+<span class="text-on-surface-variant">Admin Console</span>
+<span>/</span>
+<span class="text-secondary font-bold">Categories &amp; Divisions</span>
+<span>/</span>
+<span class="font-code-tech text-code-tech bg-surface-container-high px-1.5 py-0.5 rounded text-on-primary-fixed">TAXONOMY-CORE</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Product Categories &amp; Divisions Architecture</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-4xl mt-0.5">
+          Structure industrial supply hierarchies, manage division banners and hazmat classifications, assign technical documentation, and reorder catalog taxonomy.
+        </p>
+</div>
+<!-- Action Toolbar -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="px-space-sm py-2 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg flex items-center gap-1.5 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Category Map</span>
+</button>
+<button class="px-space-sm py-2 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg flex items-center gap-1.5 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">swap_vert</span>
+<span>Reorder Taxonomy Tree</span>
+</button>
+<button class="px-space-sm py-2 rounded bg-surface-container-highest hover:bg-surface-container-high text-primary font-label-lg text-label-lg flex items-center gap-1.5 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">library_add</span>
+<span>+ Add Sub-Category</span>
+</button>
+<button class="px-space-md py-2 rounded bg-secondary hover:bg-secondary-container text-on-secondary font-headline-sm text-label-lg flex items-center gap-1.5 transition-all shadow-md active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Add New Division</span>
+</button>
+</div>
+</div>
+</div>
+<!-- KPI Metric Strip -->
+<div class="px-space-lg py-space-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Metric 1 -->
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Primary Supply Divisions</span>
+<span class="material-symbols-outlined text-[20px] text-on-primary-container">domain</span>
+</div>
+<div class="mt-2">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight">12</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Divisions</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">100% Active</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Global public visibility</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-primary"></div>
+</div>
+<!-- Metric 2 -->
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Sub-Category Groups</span>
+<span class="material-symbols-outlined text-[20px] text-on-primary-container">account_tree</span>
+</div>
+<div class="mt-2">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight">48</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Specialized Groups</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="font-code-tech text-code-tech bg-surface-container px-1 py-0.2 rounded text-primary">AVG 4.0</span>
+<span>sub-categories per division</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-high"></div>
+</div>
+<!-- Metric 3 -->
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Assigned Catalog SKUs</span>
+<span class="material-symbols-outlined text-[20px] text-on-primary-container">inventory_2</span>
+</div>
+<div class="mt-2">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight">2,418</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Total SKUs</span>
+</div>
+<div class="flex items-center gap-1 mt-1 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+<span class="font-medium">0 Unassigned</span>
+<span class="text-on-surface-variant">or orphaned catalog items</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-secondary"></div>
+</div>
+<!-- Metric 4 -->
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Compliance Mapping</span>
+<span class="material-symbols-outlined text-[20px] text-on-primary-container">verified_user</span>
+</div>
+<div class="mt-2">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight">100%</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Standards Mapped</span>
+</div>
+<div class="flex items-center gap-1 mt-1 font-code-tech text-code-tech text-on-surface-variant truncate">
+<span>IMO · ASTM · DNV GL · SOLAS · ISO</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-primary-container"></div>
+</div>
+</div>
+<!-- Main Master-Detail Workstation -->
+<div class="px-space-lg pb-space-xl flex flex-col xl:flex-row gap-space-lg items-start">
+<!-- LEFT COLUMN: Hierarchical Division & Sub-Category Tree (60%) -->
+<div class="w-full xl:w-[60%] flex flex-col gap-space-md">
+<!-- Filter and Control Bar -->
+<div class="p-space-sm bg-surface-container-lowest rounded shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-outline">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface rounded font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-inner" placeholder="Filter divisions by code (e.g. LUB-01), name, or standards..." type="text">
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<div class="flex items-center gap-1 px-2.5 py-1.5 bg-surface-container-low rounded text-on-surface font-label-md text-label-md">
+<span class="text-on-surface-variant">Standard:</span>
+<select class="bg-transparent font-semibold text-primary focus:outline-none cursor-pointer">
+<option>All Standards (IMO, ASTM, DNV)</option>
+<option>ASTM D445 / DIN</option>
+<option>IMO Marine Hazmat</option>
+<option>DNV GL Offshore</option>
+<option>SOLAS Life Safety</option>
+</select>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1.5 bg-surface-container-low rounded text-on-surface font-label-md text-label-md">
+<span class="text-on-surface-variant">Status:</span>
+<select class="bg-transparent font-semibold text-primary focus:outline-none cursor-pointer">
+<option>All Statuses</option>
+<option>Active &amp; Published (12)</option>
+<option>Draft Hierarchy (0)</option>
+<option>Archived (0)</option>
+</select>
+</div>
+<button class="p-1.5 bg-surface-container-low hover:bg-surface-container rounded text-on-surface transition-colors" title="Expand All Divisions">
+<span class="material-symbols-outlined text-[18px]">unfold_more</span>
+</button>
+</div>
+</div>
+<!-- Division Cards Accordion Tree -->
+<div class="flex flex-col gap-space-sm" id="taxonomy-tree">
+<!-- CARD 1: LUB-01 (Active Selected State) -->
+<div class="bg-surface-container-lowest rounded shadow-md overflow-hidden transition-all relative">
+<!-- Selection indicator bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="p-space-md pl-6 flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<!-- Drag Grip -->
+<button class="cursor-grab active:cursor-grabbing text-outline hover:text-primary mt-1 p-0.5 rounded hover:bg-surface-container transition-colors" title="Drag to reorder hierarchy">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</button>
+<!-- Division Thumbnail -->
+<div class="w-16 h-16 rounded overflow-hidden shadow-inner shrink-0 relative bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Organized industrial lubricant drum warehouse with stacked 208-liter steel drums, high bay lighting, safety yellow barriers, crisp technical logistics setting, high angle architectural view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC52IGWsW9Dq-XodNllxsVLKVs_6VIwr-Cw2ah-aWIgMzpYeZyzlaBrjX-ie1XvJyZG4KDdl8OBpnEAZBI6FybHhHlq2LYDWGTZhulxUQ3Pbz3YtaM-VXULxUSfwTN_RF2DTRYOfmzupCef-FcTW-s2rR93bUpbSUnwPHzktj3sTTgNteqUUZNFBdtkYqPEsVvb5MO4EuVfVMRBHIJBnQTb-OYy4CfwMhXiQKrG4o76">
+<span class="absolute bottom-0 right-0 px-1 py-0.2 bg-primary/90 text-on-primary font-code-tech text-[9px] uppercase">LUB</span>
+</div>
+<!-- Division Meta Info -->
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-code-tech text-code-tech font-bold text-on-secondary bg-secondary px-1.5 py-0.5 rounded tracking-wide">LUB-01</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Industrial &amp; Automotive Lubricants</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md">Active</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
+<span class="font-semibold text-primary">480 SKUs</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech text-on-surface">OEM Approved</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech text-on-surface">ASTM D445 / DIN 51524</span>
+<span class="text-outline-variant">•</span>
+<span class="text-secondary font-label-md text-label-md font-semibold">TDS Master Attached</span>
+</div>
+</div>
+</div>
+<!-- Division Actions -->
+<div class="flex items-center gap-1 shrink-0">
+<button class="px-2 py-1 bg-secondary text-on-secondary rounded font-label-md text-label-md flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+<span>Editing</span>
+</button>
+<button class="p-1 text-outline hover:text-primary rounded hover:bg-surface-container transition-colors" title="Manage Banner and Documentation">
+<span class="material-symbols-outlined text-[18px]">attachment</span>
+</button>
+<button class="p-1 text-outline hover:text-primary rounded hover:bg-surface-container transition-colors" title="Add Sub-Group directly">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+</button>
+</div>
+</div>
+<!-- Nested Sub-Categories Chips / Taxonomy Branch -->
+<div class="mt-2 pt-space-xs bg-surface-container-low/60 p-space-sm rounded flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">subdirectory_arrow_right</span>
+                  5 Specialized Sub-Categories
+                </span>
+<span class="font-code-tech text-code-tech text-on-surface-variant">Hierarchy depth: Level 2</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="px-2.5 py-1 rounded bg-surface-container-lowest shadow-sm flex items-center gap-2 group hover:bg-surface-container transition-colors">
+<span class="font-body-sm text-body-sm font-semibold text-primary">Heavy-Duty Marine Greases</span>
+<span class="font-code-tech text-code-tech px-1.5 py-0.2 rounded bg-surface-container-high text-on-primary-fixed">180 SKUs</span>
+<button class="opacity-0 group-hover:opacity-100 text-outline hover:text-secondary"><span class="material-symbols-outlined text-[14px]">edit</span></button>
+</div>
+<div class="px-2.5 py-1 rounded bg-surface-container-lowest shadow-sm flex items-center gap-2 group hover:bg-surface-container transition-colors">
+<span class="font-body-sm text-body-sm font-semibold text-primary">Extreme Pressure Greases</span>
+<span class="font-code-tech text-code-tech px-1.5 py-0.2 rounded bg-surface-container-high text-on-primary-fixed">110 SKUs</span>
+<button class="opacity-0 group-hover:opacity-100 text-outline hover:text-secondary"><span class="material-symbols-outlined text-[14px]">edit</span></button>
+</div>
+<div class="px-2.5 py-1 rounded bg-surface-container-lowest shadow-sm flex items-center gap-2 group hover:bg-surface-container transition-colors">
+<span class="font-body-sm text-body-sm font-semibold text-primary">Synthetic Hydraulic Oils</span>
+<span class="font-code-tech text-code-tech px-1.5 py-0.2 rounded bg-surface-container-high text-on-primary-fixed">95 SKUs</span>
+<button class="opacity-0 group-hover:opacity-100 text-outline hover:text-secondary"><span class="material-symbols-outlined text-[14px]">edit</span></button>
+</div>
+<div class="px-2.5 py-1 rounded bg-surface-container-lowest shadow-sm flex items-center gap-2 group hover:bg-surface-container transition-colors">
+<span class="font-body-sm text-body-sm font-semibold text-primary">Marine Cylinder Oils</span>
+<span class="font-code-tech text-code-tech px-1.5 py-0.2 rounded bg-surface-container-high text-on-primary-fixed">60 SKUs</span>
+<button class="opacity-0 group-hover:opacity-100 text-outline hover:text-secondary"><span class="material-symbols-outlined text-[14px]">edit</span></button>
+</div>
+<div class="px-2.5 py-1 rounded bg-surface-container-lowest shadow-sm flex items-center gap-2 group hover:bg-surface-container transition-colors">
+<span class="font-body-sm text-body-sm font-semibold text-primary">Compressor Fluids</span>
+<span class="font-code-tech text-code-tech px-1.5 py-0.2 rounded bg-surface-container-high text-on-primary-fixed">35 SKUs</span>
+<button class="opacity-0 group-hover:opacity-100 text-outline hover:text-secondary"><span class="material-symbols-outlined text-[14px]">edit</span></button>
+</div>
+<button class="px-2.5 py-1 rounded bg-secondary/10 hover:bg-secondary/20 text-secondary font-label-md text-label-md flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Add Sub-Group</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 2: CHM-02 -->
+<div class="bg-surface-container-lowest rounded shadow-sm hover:shadow-md transition-all overflow-hidden">
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="cursor-grab active:cursor-grabbing text-outline hover:text-primary mt-1 p-0.5 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</button>
+<div class="w-16 h-16 rounded overflow-hidden shadow-inner shrink-0 relative bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="High precision chemical plant facility with stainless steel testing chambers, pressure gauges, safety conduits, pristine industrial technical environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALouJgrz-eK-zzpcHqBu5qt1p04nMjmPGTFsp8pX-zaBa-pN5M_KHE7srzHjah5uBi8-gN9W4eNtYzha2APy_AoCz19BmyhrgFlasnmMEBg2oZ6Kl2UFovxupIFO9kJlORmEN9nZeXe4fgGWrpqTtH_6cfDgzPs25CUm2riGhADUFN54qVtdDhcXYgSX4D1cFUNYC7t-jaD1g-E4JTGeDbw5NQGlTyDANpcFvm4DQK">
+<span class="absolute bottom-0 right-0 px-1 py-0.2 bg-primary/90 text-on-primary font-code-tech text-[9px] uppercase">CHM</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-code-tech text-code-tech font-bold text-on-primary bg-primary px-1.5 py-0.5 rounded tracking-wide">CHM-02</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Marine &amp; Offshore Maintenance Chemicals</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md">Active</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
+<span class="font-semibold text-primary">320 SKUs</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech text-secondary font-semibold">IMO Compliant</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech bg-secondary-fixed text-on-secondary-fixed-variant px-1 rounded font-bold">Hazmat Class 9</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface rounded font-label-md text-label-md transition-colors">
+                  Select &amp; Edit
+                </button>
+<button class="p-1 text-outline hover:text-primary rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Bilge &amp; Tank Cleaners <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">95</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Gamlen Bio-Agents <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">70</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Rust Converters <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">85</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Solvent Emulsions <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">70</strong></span>
+</div>
+</div>
+</div>
+<!-- CARD 3: CTG-03 -->
+<div class="bg-surface-container-lowest rounded shadow-sm hover:shadow-md transition-all overflow-hidden">
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="cursor-grab active:cursor-grabbing text-outline hover:text-primary mt-1 p-0.5 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</button>
+<div class="w-16 h-16 rounded overflow-hidden shadow-inner shrink-0 relative bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Commercial drydock shipyard hull recoating operation with high-pressure airless spray rigs and protective epoxy marine barrier application" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQUh7GCHG5a1IPLvCSltyfFqXELubT9C2a1P-CthdOr8QLRbuujNLE9k8hAUKo-YApQhtqGialsC2QOTXvKNjOC2b25gV3UORXwfEIXUR-R45Gd-RlAYGtP5iJZcuT4Wsf9pJZYcg3BqyfdwkNMaWO5yoNQ8LzNnoij3ZPSsOJKDmyIhUVQovws4cl-A-4SunyDuH58QvkpySRElFf-vtZb18Z6nRWE6fM1BAC_NKO">
+<span class="absolute bottom-0 right-0 px-1 py-0.2 bg-primary/90 text-on-primary font-code-tech text-[9px] uppercase">CTG</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-code-tech text-code-tech font-bold text-on-primary bg-primary px-1.5 py-0.5 rounded tracking-wide">CTG-03</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Protective Coatings &amp; Industrial Chemicals</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md">Active</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
+<span class="font-semibold text-primary">290 SKUs</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech bg-secondary-fixed text-on-secondary-fixed-variant px-1 rounded font-bold">Hazmat Class 3</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech text-on-surface">PSPC Approved (IMO Res. MSC.215)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface rounded font-label-md text-label-md transition-colors">
+                  Select &amp; Edit
+                </button>
+<button class="p-1 text-outline hover:text-primary rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Hull Anti-Fouling <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">120</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Heavy-Duty Epoxies <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">80</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Polyurethane Topcoats <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">50</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Thinners &amp; Blast Media <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">40</strong></span>
+</div>
+</div>
+</div>
+<!-- CARD 4: RIG-04 -->
+<div class="bg-surface-container-lowest rounded shadow-sm hover:shadow-md transition-all overflow-hidden">
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="cursor-grab active:cursor-grabbing text-outline hover:text-primary mt-1 p-0.5 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</button>
+<div class="w-16 h-16 rounded overflow-hidden shadow-inner shrink-0 relative bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Heavy mooring wire ropes and forged steel safety shackles organized inside a marine deck chandlery warehouse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJDd3r0Zntr4Be4GamAd38vk3FHyAeRg_JbvxHs3IoXbUlFOSgnlnUJWr62vw9RfK3dF8Rt92yoob4TmXMbG-tjQ3QV5uvQHCcol7N9PpSCybjoaFA37bxINfUonax7wo44RG5JyD29J_ZNjZDP_TOducB07nHqDAqIUJaOUSKubo1s_sEVLcDVYb06mVQvjNWvMAQ5618Yn_jnHrsQ1crIdD8aK8Cpd5fuFsCXyNk">
+<span class="absolute bottom-0 right-0 px-1 py-0.2 bg-primary/90 text-on-primary font-code-tech text-[9px] uppercase">RIG</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-code-tech text-code-tech font-bold text-on-primary bg-primary px-1.5 py-0.5 rounded tracking-wide">RIG-04</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Rigging, Deck Gear &amp; Mooring Hardware</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md">Active</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
+<span class="font-semibold text-primary">550 SKUs</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech text-on-surface">DNV GL Certified</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech text-on-surface">Mill Tested EN 10204 3.1</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface rounded font-label-md text-label-md transition-colors">
+                  Select &amp; Edit
+                </button>
+<button class="p-1 text-outline hover:text-primary rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Forged Alloy Shackles <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">160</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Grade 80 Chain Assemblies <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">140</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Mooring Hawsers <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">150</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Cargo Lashing Straps <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">100</strong></span>
+</div>
+</div>
+</div>
+<!-- CARD 5: PIP-05 -->
+<div class="bg-surface-container-lowest rounded shadow-sm hover:shadow-md transition-all overflow-hidden">
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="cursor-grab active:cursor-grabbing text-outline hover:text-primary mt-1 p-0.5 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</button>
+<div class="w-16 h-16 rounded overflow-hidden shadow-inner shrink-0 relative bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[36px]">precision_manufacturing</span>
+<span class="absolute bottom-0 right-0 px-1 py-0.2 bg-primary/90 text-on-primary font-code-tech text-[9px] uppercase">PIP</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-code-tech text-code-tech font-bold text-on-primary bg-primary px-1.5 py-0.5 rounded tracking-wide">PIP-05</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Structural Steel, Pipes &amp; Industrial Flanges</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md">Active</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
+<span class="font-semibold text-primary">410 SKUs</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech text-on-surface">ASTM A106 / Mill Test Certified</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface rounded font-label-md text-label-md transition-colors">
+                  Select &amp; Edit
+                </button>
+<button class="p-1 text-outline hover:text-primary rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Seamless Carbon Steel Pipes <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">150</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Weld Neck Flanges <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">110</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Ball &amp; Gate Valves <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">90</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Spiral Wound Gaskets <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">60</strong></span>
+</div>
+</div>
+</div>
+<!-- CARD 6: SFT-06 -->
+<div class="bg-surface-container-lowest rounded shadow-sm hover:shadow-md transition-all overflow-hidden">
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="cursor-grab active:cursor-grabbing text-outline hover:text-primary mt-1 p-0.5 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</button>
+<div class="w-16 h-16 rounded overflow-hidden shadow-inner shrink-0 relative bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[36px]">security</span>
+<span class="absolute bottom-0 right-0 px-1 py-0.2 bg-primary/90 text-on-primary font-code-tech text-[9px] uppercase">SFT</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-code-tech text-code-tech font-bold text-on-primary bg-primary px-1.5 py-0.5 rounded tracking-wide">SFT-06</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Personal Protective Equipment (PPE) &amp; Marine Safety</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md">Active</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-body-sm text-body-sm flex-wrap">
+<span class="font-semibold text-primary">368 SKUs</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech text-secondary font-bold">SOLAS Approved</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-tech text-code-tech text-on-surface">MED Wheelmark</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface rounded font-label-md text-label-md transition-colors">
+                  Select &amp; Edit
+                </button>
+<button class="p-1 text-outline hover:text-primary rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Immersion Suits &amp; Lifejackets <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">140</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Portable Gas Detectors <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">90</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Heavy Impact Gloves <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">80</strong></span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-body-sm text-body-sm">Fall Arrest Systems <strong class="font-code-tech ml-1 text-on-surface-variant font-normal">58</strong></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Division Detail & Taxonomy Editor Panel (40%) -->
+<div class="w-full xl:w-[40%] flex flex-col gap-space-md xl:sticky xl:top-20">
+<div class="bg-surface-container-lowest rounded shadow-lg overflow-hidden flex flex-col">
+<!-- Editor Header Banner -->
+<div class="px-space-md py-space-sm bg-primary text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary-container">tune</span>
+<span class="font-headline-sm text-headline-sm tracking-wide">Division Architecture Editor</span>
+</div>
+<span class="font-code-tech text-code-tech bg-primary-container px-2 py-0.5 rounded text-on-primary-container">SCOPE: LUB-01</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Code, Title & Slug Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<div class="md:col-span-1">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">
+                Division Code
+              </label>
+<div class="relative">
+<input class="w-full px-space-xs py-1.5 bg-surface-container-low rounded font-code-tech text-code-tech font-bold text-primary focus:outline-none focus:bg-surface-container-lowest shadow-inner" type="text" value="LUB-01">
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-[14px] text-secondary" title="Locked code pattern">lock</span>
+</div>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">
+                Division Title (Public Heading)
+              </label>
+<input class="w-full px-space-xs py-1.5 bg-surface-container-low rounded font-body-sm text-body-sm font-semibold text-primary focus:outline-none focus:bg-surface-container-lowest shadow-inner" type="text" value="Industrial &amp; Automotive Lubricants">
+</div>
+</div>
+<!-- URL Slug -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">
+              Canonical URL Route
+            </label>
+<div class="flex items-center rounded bg-surface-container-low px-space-xs py-1.5 shadow-inner">
+<span class="font-code-tech text-code-tech text-outline select-none">/catalog/</span>
+<input class="flex-1 bg-transparent font-code-tech text-code-tech text-primary focus:outline-none px-1" type="text" value="industrial-automotive-lubricants">
+<button class="text-outline hover:text-primary" title="Copy Route">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Description -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">
+              Division Technical Summary (Procurement Catalog Scope)
+            </label>
+<textarea class="w-full p-space-xs bg-surface-container-low rounded font-body-sm text-body-sm text-primary focus:outline-none focus:bg-surface-container-lowest shadow-inner leading-relaxed" rows="3">High-temperature greases, turbine oils, hydraulic fluids, gear compounds, and engine oils engineered for severe-duty marine vessels and heavy industrial facilities.</textarea>
+</div>
+<!-- Visual Assets & Hero Banner Management -->
+<div class="p-space-sm bg-surface rounded flex flex-col gap-space-xs shadow-inner">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary uppercase font-bold tracking-wider">Catalog Hero Media &amp; Icon</span>
+<span class="font-code-tech text-code-tech text-outline">Aspect 16:9 • Min 1920px</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="relative w-32 h-20 rounded overflow-hidden shadow-sm shrink-0 bg-primary-container">
+<img class="w-full h-full object-cover" data-alt="Industrial lubrication oil drums arranged on heavy pallet rack in automated marine warehousing depot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaoBFxhBRDJbbnXZNTjK6PFwMyMia2gDnwssd9ESGs1xBf-k0lQrVDvmFS3LkfAhQHwrVlw8KDaU8_1_g0YoD0x4De2canMTAksH0uCJ7FSea5EI4jy7Dmqnw55Ku-XRxlGNBv4g1Sk9eYTDr97JQ5t6wSM5GnvYrd9SzlRA0KaZoWMo5V62mmaFnDysJ_QS4OMbr8iHJSYLN0rxEVURWZiv7tKma6qvz5MEZhy0Iu">
+<div class="absolute inset-0 bg-primary/20 hover:bg-transparent transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px] drop-shadow">image</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 flex-1">
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-high rounded text-on-surface font-label-md text-label-md transition-colors" type="button">
+                    Change Image
+                  </button>
+<button class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-high rounded text-on-surface font-label-md text-label-md transition-colors" type="button">
+                    Crop (16:9)
+                  </button>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">water_drop</span>
+<span class="font-medium text-primary">Icon:</span>
+<span class="font-code-tech text-code-tech">water_drop (Oil/Fluid)</span>
+<button class="text-secondary hover:underline font-label-md text-label-md ml-auto">Change</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Compliance & Classification Standards -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-2">
+              Compliance Classifications &amp; Badges
+            </label>
+<div class="grid grid-cols-2 gap-2">
+<label class="flex items-center gap-2 p-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="rounded text-secondary focus:ring-secondary accent-secondary w-4 h-4" type="checkbox">
+<span class="font-label-md text-label-md text-primary font-semibold">OEM Approved</span>
+</label>
+<label class="flex items-center gap-2 p-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="rounded text-secondary focus:ring-secondary accent-secondary w-4 h-4" type="checkbox">
+<span class="font-label-md text-label-md text-primary font-semibold">ASTM D445 / DIN</span>
+</label>
+<label class="flex items-center gap-2 p-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="rounded text-secondary focus:ring-secondary accent-secondary w-4 h-4" type="checkbox">
+<span class="font-label-md text-label-md text-primary font-semibold">Hazmat: Class 3 / None</span>
+</label>
+<label class="flex items-center gap-2 p-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="rounded text-secondary focus:ring-secondary accent-secondary w-4 h-4" type="checkbox">
+<span class="font-label-md text-label-md text-primary font-semibold">IMO Bunkering Regs</span>
+</label>
+<label class="flex items-center gap-2 p-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="rounded text-secondary focus:ring-secondary accent-secondary w-4 h-4" type="checkbox">
+<span class="font-label-md text-label-md text-on-surface-variant">SOLAS Life Safety</span>
+</label>
+<label class="flex items-center gap-2 p-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="rounded text-secondary focus:ring-secondary accent-secondary w-4 h-4" type="checkbox">
+<span class="font-label-md text-label-md text-on-surface-variant">DNV GL Offshore</span>
+</label>
+</div>
+</div>
+<!-- Default Technical Datasheet (TDS) Master -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">
+              Division Default Technical Datasheet (TDS) Spec Master
+            </label>
+<div class="p-2 rounded bg-surface-container-low flex items-center justify-between shadow-inner">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">picture_as_pdf</span>
+<div>
+<span class="font-code-tech text-code-tech font-bold text-primary block leading-tight">Standard_LUB_TDS_Spec_Master.pdf</span>
+<span class="font-label-md text-label-md text-on-surface-variant">2.4 MB · Uploaded by M. Vance · Verified ISO 9001</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 text-outline hover:text-primary rounded hover:bg-surface-container" title="Download Document">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1 text-outline hover:text-secondary rounded hover:bg-surface-container" title="Replace Spec Sheet">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sub-Category Ordering & SKU Counts Manager -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Sub-Categories Order &amp; Allocation</span>
+<button class="text-secondary hover:underline font-label-md text-label-md flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Add Sub-Group</span>
+</button>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline cursor-grab">drag_indicator</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Heavy-Duty Marine Greases</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-code-tech text-code-tech text-on-primary-fixed bg-surface-container-high px-1.5 py-0.2 rounded font-bold">180 SKUs</span>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button>
+<button class="text-outline hover:text-secondary"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline cursor-grab">drag_indicator</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Extreme Pressure Greases</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-code-tech text-code-tech text-on-primary-fixed bg-surface-container-high px-1.5 py-0.2 rounded font-bold">110 SKUs</span>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button>
+<button class="text-outline hover:text-secondary"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline cursor-grab">drag_indicator</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Synthetic Hydraulic Oils</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-code-tech text-code-tech text-on-primary-fixed bg-surface-container-high px-1.5 py-0.2 rounded font-bold">95 SKUs</span>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button>
+<button class="text-outline hover:text-secondary"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline cursor-grab">drag_indicator</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Marine Cylinder Oils</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-code-tech text-code-tech text-on-primary-fixed bg-surface-container-high px-1.5 py-0.2 rounded font-bold">60 SKUs</span>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button>
+<button class="text-outline hover:text-secondary"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline cursor-grab">drag_indicator</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Compressor Fluids</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-code-tech text-code-tech text-on-primary-fixed bg-surface-container-high px-1.5 py-0.2 rounded font-bold">35 SKUs</span>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button>
+<button class="text-outline hover:text-secondary"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Editor Sticky Action Footer -->
+<div class="p-space-md bg-surface-container-low flex items-center justify-between shadow-[0_-2px_6px_rgba(0,0,0,0.04)]">
+<button class="px-space-sm py-2 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors" type="button">
+            Discard Changes
+          </button>
+<div class="flex items-center gap-2">
+<button class="px-space-sm py-2 rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-lg text-label-lg transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Preview in Catalog</span>
+</button>
+<button class="px-space-md py-2 rounded bg-secondary hover:bg-secondary-container text-on-secondary font-headline-sm text-label-lg shadow-md active:scale-95 transition-all flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Division Changes</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Tips / Governance Card -->
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[24px] text-secondary shrink-0 mt-0.5">policy</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-headline-sm text-label-lg text-primary">Catalog Taxonomy Rules</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Changes to division codes or slugs will auto-generate 301 redirects across the customer procurement portal to protect active buyer quotations and ERP integration hooks.
+          </p>
+</div>
+</div>
+</div>
+</div>
+</div></main></div>
+
+</body></html>
