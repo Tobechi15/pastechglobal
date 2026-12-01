@@ -69,7 +69,7 @@ export default async function HomePage() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 border border-white/20 bg-white/5 px-3 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/75 backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-safety" />
-                Industrial · Marine · Oil &amp; Gas Supply
+                Industrial · Marine · Oil &amp; Gas Supply tobe
               </div>
               <h1 className="mt-6 font-display text-[38px] font-bold leading-[1.06] tracking-[-0.02em] sm:text-[50px] lg:text-[56px]">
                 Reliable supplies. Uncompromising safety. Technical excellence.
