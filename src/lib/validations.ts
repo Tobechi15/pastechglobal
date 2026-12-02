@@ -150,6 +150,7 @@ export const settingsSchema = z.object({
 
 export const signUploadSchema = z.object({
   kind: z.enum(["image", "datasheet"]),
+  contentType: z.string().trim().min(3).max(120),
 });
 
 export function fieldErrors(error: z.ZodError) {

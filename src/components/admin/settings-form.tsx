@@ -135,7 +135,7 @@ export function SettingsForm({ initial, canEdit, saved }: { initial: SettingsVal
             <dl className="divide-y divide-line text-[10px]">
               {[
                 ["Database", "PostgreSQL · connected"],
-                ["Media", "Cloudinary signed uploads"],
+                ["Media", "Neon Object Storage · presigned"],
                 ["Auth", "Auth.js credentials · JWT"],
                 ["Audit", "Activity logging enabled"],
               ].map(([label, value]) => (

@@ -10,7 +10,7 @@ Full-stack website and operations portal for PASTECH Global Technical Nig., buil
 - **PostgreSQL 16 + Prisma 6**
 - **Auth.js v5** credentials provider, JWT sessions, bcrypt password hashing
 - **Zod** validation on every mutation, client and server
-- **Cloudinary** signed direct uploads for product/category images and datasheets
+- **Neon Object Storage** (S3-compatible) presigned direct uploads for product/category images and datasheets
 - **TanStack Query + React Hook Form** available for interactive client surfaces
 
 ## Local setup
@@ -57,14 +57,28 @@ openssl rand -base64 32
 | `AUTH_SECRET` | Yes | Auth.js signing/encryption secret. |
 | `AUTH_TRUST_HOST` | Yes | Set to `true` behind a proxy or on Vercel. |
 | `NEXT_PUBLIC_APP_URL` | Recommended | Canonical public URL. |
-| `CLOUDINARY_CLOUD_NAME` | For uploads | Cloudinary cloud name. |
-| `CLOUDINARY_API_KEY` | For uploads | Server API key used for signing. |
-| `CLOUDINARY_API_SECRET` | For uploads | Server API secret. Never expose publicly. |
+| `AWS_ENDPOINT_URL_S3` | For uploads | Neon branch storage endpoint (`https://<branch>.storage.<cell>.<region>.aws.neon.tech`). |
+| `AWS_REGION` | For uploads | Storage region, e.g. `us-east-2`. |
+| `AWS_ACCESS_KEY_ID` | For uploads | Neon credential `token_id` with `storage:read` and `storage:write`. |
+| `AWS_SECRET_ACCESS_KEY` | For uploads | Matching `s3_secret_access_key`. Never expose publicly. |
+| `NEON_STORAGE_BUCKET` | For uploads | Bucket that holds images and datasheets. |
 | `SEED_OWNER_EMAIL` | Seed only | Initial owner login. Defaults to `owner@pastelglobal.com`. |
 | `SEED_OWNER_PASSWORD` | Seed only | Initial owner password. Change it after first sign-in. |
 | `SEED_OWNER_NAME` | Seed only | Display name for the owner account. |
 
-Uploads intentionally return **503** until the three Cloudinary variables are set. Catalogue browsing, product CRUD without new media, enquiries, staff and settings all work without Cloudinary.
+Uploads intentionally return **503** until the five Neon Object Storage variables are set. Catalogue browsing, product CRUD without new media, enquiries, staff and settings all work without object storage.
+
+### Object storage bucket
+
+Media is served from a `public_read` bucket so stored URLs stay valid. Create it and pull the branch credentials once, then apply the CORS rules browsers need for direct uploads:
+
+```bash
+neon buckets create pastel-global-media --access-level public_read
+neon env pull          # writes AWS_ENDPOINT_URL_S3, AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
+npm run storage:setup  # verifies the bucket and allows PUT/GET from NEXT_PUBLIC_APP_URL
+```
+
+Set `NEON_STORAGE_BUCKET` to the bucket name you created. Object Storage is available in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1` and `aws-ap-southeast-1`; a bucket's access level is fixed at creation.
 
 ### 5. Create the schema and seed
 
@@ -105,7 +119,7 @@ src/
     admin/               Dashboard, products, categories, enquiries, staff, activity, settings
     actions/             Server Actions (auth, products, categories, enquiries, staff, settings, public forms)
     api/auth/            Auth.js handlers
-    api/uploads/         Signed Cloudinary upload + verification endpoints
+    api/uploads/         Presigned Neon Object Storage upload + verification endpoints
   components/
     public/              Public header/footer, product card, gallery, RFQ and contact forms
     admin/               Admin shell, forms, media managers, permissions editor, settings
@@ -114,7 +128,7 @@ src/
     authz.ts             Page/action guards
     permissions.ts       Permission catalogue and role baselines
     validations.ts       Zod schemas shared by client and server
-    cloudinary.ts        Signing, verification and safe deletion
+    storage.ts           Presigning, verification and safe deletion
     activity.ts          Non-blocking audit logging
 prisma/
   schema.prisma          Data model
@@ -135,7 +149,7 @@ Permission keys cover catalogue, categories, enquiries, staff/roles, settings an
 
 ### Image and datasheet uploads
 
-The browser requests a signature from `/api/uploads/sign`, uploads directly to Cloudinary with progress reporting, then posts the returned `publicId` to `/api/uploads/verify`. The server verifies the asset's folder, format and size before it is linked. Removed images/datasheets are destroyed with the Cloudinary Admin API. Seed assets are site-relative paths and remain valid without Cloudinary.
+The browser requests a presigned URL from `/api/uploads/sign`, then `PUT`s the file directly to Neon Object Storage with progress reporting, and finally posts the returned key (`publicId`) to `/api/uploads/verify`. The server checks the object exists, sits under an approved prefix, and meets the size and content-type limits before it is linked. Removed images/datasheets are deleted from the bucket; a small `neon-storage-setup` script configures CORS. Objects live in the branch's bucket and are served from `<endpoint>/<bucket>/<key>`. Seed assets are site-relative paths and remain valid without object storage.
 
 ### Audit trail
 
@@ -144,7 +158,7 @@ Product, category, enquiry, staff, settings and authentication events are writte
 ## Deployment (Vercel + managed PostgreSQL)
 
 1. Create a PostgreSQL database (Vercel Postgres, Neon, Supabase, RDS, etc.) and copy its pooled connection string.
-2. Import the repository into Vercel and set all environment variables from `.env.example`, including `AUTH_SECRET`, `AUTH_TRUST_HOST=true`, `NEXT_PUBLIC_APP_URL` and the Cloudinary keys.
+2. Import the repository into Vercel and set all environment variables from `.env.example`, including `AUTH_SECRET`, `AUTH_TRUST_HOST=true`, `NEXT_PUBLIC_APP_URL` and the Neon Object Storage keys (`AWS_*` plus `NEON_STORAGE_BUCKET`).
 3. In the build settings, use `npm run build`. Run migrations as a release/deploy step:
    ```bash
    npx prisma migrate deploy
@@ -154,13 +168,13 @@ Product, category, enquiry, staff, settings and authentication events are writte
    npx prisma db seed
    ```
    Then sign in as the owner and change the password immediately. Remove or rotate `SEED_OWNER_PASSWORD` afterwards.
-5. Configure a Cloudinary upload preset only if you add unsigned uploads; this app uses signed uploads, so no unsigned preset is required.
+5. Create the media bucket once with `public_read` access and run `npm run storage:setup` against production so browser uploads pass CORS. Use the production branch's endpoint and credentials; preview branches inherit the bucket and get their own storage view.
 
 Production notes:
 
 - Rate limiting for credentials and public forms is in-memory per instance. For multi-instance deployments, back both counters with Redis/Upstash.
 - Use a pooled database URL in serverless environments and keep `connection_limit` appropriate for the provider.
-- Uploaded assets live in Cloudinary; database backups alone will not restore media.
+- Uploaded assets live in Neon Object Storage; database backups alone will not restore media. Branch storage is copy-on-write, so files follow their branch.
 
 ## Scripts
 
@@ -176,6 +190,7 @@ Production notes:
 | `npm run db:deploy` | Apply committed migrations |
 | `npm run db:seed` | Seed demo data |
 | `npm run db:studio` | Prisma Studio |
+| `npm run storage:setup` | Verify the media bucket and configure upload CORS |
 
 ## Verification checklist
 
@@ -188,7 +203,7 @@ The following flows are implemented and were exercised against a seeded PostgreS
 - Enquiry status transition with status history and audit entry; staff assignment with assignment trail; internal note creation.
 - Staff creation with bcrypt hash; owner-granted per-user `user:view` override becomes effective immediately; unauthorised staff creation is rejected server-side.
 - Company settings persist to PostgreSQL and revalidate the public site.
-- Cloudinary signing correctly returns 503 while credentials are absent; configure the three keys to enable real uploads.
+- Object storage signing correctly returns 503 while credentials are absent; configure the `AWS_*` and `NEON_STORAGE_BUCKET` variables to enable real uploads.
 
 Automated browser end-to-end tests are not included; the above was verified through the production server plus direct database assertions.
 

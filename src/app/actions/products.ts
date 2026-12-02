@@ -7,7 +7,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireActionPermission } from "@/lib/authz";
 import { productSchema } from "@/lib/validations";
-import { verifyUploadedAsset, safeDestroy } from "@/lib/cloudinary";
+import { verifyUploadedAsset, safeDestroy } from "@/lib/storage";
 import { logActivity } from "@/lib/activity";
 
 export type ProductFormState = {
@@ -93,8 +93,8 @@ export async function saveProduct(_previous: ProductFormState, formData: FormDat
     if (!category) return { status: "error", message: "Choose a valid category." };
   }
 
-  // Verify Cloudinary-owned assets before linking them. Local seed assets do not
-  // carry a publicId and pass through unchanged.
+  // Verify stored assets before linking them. Local seed assets do not carry a
+  // publicId and pass through unchanged.
   let images = data.images;
   try {
     images = await Promise.all(
@@ -200,10 +200,10 @@ export async function saveProduct(_previous: ProductFormState, formData: FormDat
       await Promise.all(
         existing!.images
           .filter((image) => image.publicId && !keptPublicIds.has(image.publicId))
-          .map((image) => safeDestroy(image.publicId, "image")),
+          .map((image) => safeDestroy(image.publicId)),
       );
       if (existing!.datasheetPublicId && existing!.datasheetPublicId !== datasheetPublicId) {
-        await safeDestroy(existing!.datasheetPublicId, "datasheet");
+        await safeDestroy(existing!.datasheetPublicId);
       }
     } else {
       const product = await prisma.product.create({
@@ -315,8 +315,8 @@ export async function deleteProduct(formData: FormData) {
   if (!product) redirect("/admin/products?notice=missing");
 
   await prisma.product.delete({ where: { id } });
-  await Promise.all(product.images.map((image) => safeDestroy(image.publicId, "image")));
-  await safeDestroy(product.datasheetPublicId, "datasheet");
+  await Promise.all(product.images.map((image) => safeDestroy(image.publicId)));
+  await safeDestroy(product.datasheetPublicId);
 
   await logActivity({
     userId: user.id,

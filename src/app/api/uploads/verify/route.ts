@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/authz";
 import { hasPermission } from "@/lib/auth-user";
-import { verifyUploadedAsset } from "@/lib/cloudinary";
+import { verifyUploadedAsset } from "@/lib/storage";
 
 export const runtime = "nodejs";
 

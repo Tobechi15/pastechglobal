@@ -7,7 +7,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireActionPermission } from "@/lib/authz";
 import { categorySchema } from "@/lib/validations";
-import { verifyUploadedAsset, safeDestroy } from "@/lib/cloudinary";
+import { verifyUploadedAsset, safeDestroy } from "@/lib/storage";
 import { logActivity } from "@/lib/activity";
 
 export type CategoryFormState = {
@@ -90,7 +90,7 @@ export async function saveCategory(_previous: CategoryFormState, formData: FormD
     if (isEdit && categoryId) {
       await prisma.category.update({ where: { id: categoryId }, data: scalars });
       if (existing!.imagePublicId && existing!.imagePublicId !== imagePublicId) {
-        await safeDestroy(existing!.imagePublicId, "image");
+        await safeDestroy(existing!.imagePublicId);
       }
     } else {
       const category = await prisma.category.create({ data: scalars });
@@ -130,7 +130,7 @@ export async function deleteCategory(formData: FormData) {
   }
 
   await prisma.category.delete({ where: { id } });
-  await safeDestroy(category.imagePublicId, "image");
+  await safeDestroy(category.imagePublicId);
 
   await logActivity({
     userId: user.id,

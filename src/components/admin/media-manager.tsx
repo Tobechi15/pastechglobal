@@ -8,15 +8,14 @@ import { cn } from "@/lib/utils";
 type UploadKind = "image" | "datasheet";
 type UploadFolder = "products" | "categories";
 
-type SignedUpload = {
-  cloudName: string;
-  apiKey: string;
-  signature: string;
-  timestamp: number;
-  folder: string;
-  allowedFormats: string;
-  maxFileSize: number;
+type UploadTicket = {
   uploadUrl: string;
+  method: "PUT";
+  publicId: string;
+  url: string;
+  headers: Record<string, string>;
+  maxFileSize: number;
+  accept: string;
 };
 
 export type ManagedImage = {
@@ -38,6 +37,18 @@ export type VerifiedMedia = {
   format: string;
 };
 
+async function measureImage(file: File): Promise<{ width?: number; height?: number }> {
+  if (!file.type.startsWith("image/")) return {};
+  try {
+    const bitmap = await createImageBitmap(file);
+    const size = { width: bitmap.width, height: bitmap.height };
+    bitmap.close();
+    return size;
+  } catch {
+    return {};
+  }
+}
+
 async function uploadAsset(
   file: File,
   kind: UploadKind,
@@ -47,51 +58,41 @@ async function uploadAsset(
   const signResponse = await fetch("/api/uploads/sign", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ kind, folder }),
+    body: JSON.stringify({ kind, folder, contentType: file.type }),
   });
-  const signed = (await signResponse.json()) as SignedUpload & { error?: string };
-  if (!signResponse.ok) throw new Error(signed.error ?? "Could not authorise the upload.");
+  const ticket = (await signResponse.json()) as UploadTicket & { error?: string };
+  if (!signResponse.ok) throw new Error(ticket.error ?? "Could not authorise the upload.");
 
-  if (file.size > signed.maxFileSize) {
-    throw new Error(`File is larger than the ${(signed.maxFileSize / 1024 / 1024).toFixed(0)}MB limit.`);
+  if (file.size > ticket.maxFileSize) {
+    throw new Error(`File is larger than the ${(ticket.maxFileSize / 1024 / 1024).toFixed(0)}MB limit.`);
   }
 
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("api_key", signed.apiKey);
-  formData.append("timestamp", String(signed.timestamp));
-  formData.append("signature", signed.signature);
-  formData.append("folder", signed.folder);
-  formData.append("allowed_formats", signed.allowedFormats);
-
-  const uploaded = await new Promise<{ public_id: string; secure_url: string }>((resolve, reject) => {
+  await new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", signed.uploadUrl);
+    xhr.open(ticket.method, ticket.uploadUrl);
+    for (const [name, value] of Object.entries(ticket.headers)) {
+      xhr.setRequestHeader(name, value);
+    }
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
     };
     xhr.onload = () => {
-      try {
-        const payload = JSON.parse(xhr.responseText);
-        if (xhr.status >= 200 && xhr.status < 300 && payload.public_id) resolve(payload);
-        else reject(new Error(payload.error?.message ?? "Cloudinary rejected the upload."));
-      } catch {
-        reject(new Error("Cloudinary returned an unreadable response."));
-      }
+      if (xhr.status >= 200 && xhr.status < 300) resolve();
+      else reject(new Error(`Object storage rejected the upload (${xhr.status}).`));
     };
     xhr.onerror = () => reject(new Error("The upload connection failed."));
-    xhr.send(formData);
+    xhr.send(file);
   });
 
   const verifyResponse = await fetch("/api/uploads/verify", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ publicId: uploaded.public_id, kind }),
+    body: JSON.stringify({ publicId: ticket.publicId, kind }),
   });
   const verified = (await verifyResponse.json()) as VerifiedMedia & { error?: string };
   if (!verifyResponse.ok) throw new Error(verified.error ?? "The uploaded asset could not be verified.");
 
-  return verified;
+  return { ...verified, ...(await measureImage(file)) };
 }
 
 export function ImageManager({
@@ -229,7 +230,7 @@ export function ImageManager({
       {progress !== null ? (
         <div className="mt-3">
           <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wide text-ink-faint">
-            <span className="inline-flex items-center gap-1.5"><Loader2 className="h-3 w-3 animate-spin" /> Uploading to Cloudinary</span>
+            <span className="inline-flex items-center gap-1.5"><Loader2 className="h-3 w-3 animate-spin" /> Uploading to object storage</span>
             <span>{progress}%</span>
           </div>
           <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line">
@@ -360,7 +361,7 @@ export function DatasheetUploader({
           <FileText className="h-4 w-4 shrink-0 text-red-600" />
           <div className="min-w-0 flex-1">
             <a href={url} target="_blank" rel="noreferrer" className="block truncate text-[11px] font-medium text-signal hover:underline">Technical datasheet (PDF)</a>
-            <p className="font-mono text-[8px] uppercase tracking-wide text-ink-faint">{publicId ? "Cloudinary asset" : "Seeded local asset"}</p>
+            <p className="font-mono text-[8px] uppercase tracking-wide text-ink-faint">{publicId ? "Neon Object Storage asset" : "Seeded local asset"}</p>
           </div>
           <button type="button" onClick={() => { setUrl(""); setPublicId(""); }} aria-label="Remove datasheet" className="text-ink-faint hover:text-red-600">
             <X className="h-3.5 w-3.5" />
